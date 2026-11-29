@@ -226,15 +226,15 @@ void Task1Handler (void *params)
   for (;;)
   {
     HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13);
-    vTaskDelay(pdMS_TO_TICKS(1000));
 
-    if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0))
+    for (int i = 0; i < 50; i++)
     {
-      vTaskDelay(200);
-      if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0))
+      if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET)
       {
-        vTaskDelete(task1Handle);
+        HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
+        vTaskDelete(NULL);
       }
+      vTaskDelay(pdMS_TO_TICKS(20));
     }
     
   }

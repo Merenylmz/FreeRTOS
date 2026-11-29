@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccNZ0j2q.s 			page 1
+ARM GAS  /tmp/cc9VWErv.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,489 +58,635 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
   29:Core/Src/main.c **** /* USER CODE BEGIN PTD */
   30:Core/Src/main.c **** 
   31:Core/Src/main.c **** /* USER CODE END PTD */
-ARM GAS  /tmp/ccNZ0j2q.s 			page 2
+ARM GAS  /tmp/cc9VWErv.s 			page 2
 
 
   32:Core/Src/main.c **** 
   33:Core/Src/main.c **** /* Private define ------------------------------------------------------------*/
   34:Core/Src/main.c **** /* USER CODE BEGIN PD */
   35:Core/Src/main.c **** 
-  36:Core/Src/main.c **** /* USER CODE END PD */
-  37:Core/Src/main.c **** 
-  38:Core/Src/main.c **** /* Private macro -------------------------------------------------------------*/
-  39:Core/Src/main.c **** /* USER CODE BEGIN PM */
-  40:Core/Src/main.c **** 
-  41:Core/Src/main.c **** /* USER CODE END PM */
-  42:Core/Src/main.c **** 
-  43:Core/Src/main.c **** /* Private variables ---------------------------------------------------------*/
-  44:Core/Src/main.c **** osThreadId defaultTaskHandle;
-  45:Core/Src/main.c **** osThreadId ledTaskHandle;
+  36:Core/Src/main.c **** 
+  37:Core/Src/main.c **** /* USER CODE END PD */
+  38:Core/Src/main.c **** 
+  39:Core/Src/main.c **** /* Private macro -------------------------------------------------------------*/
+  40:Core/Src/main.c **** /* USER CODE BEGIN PM */
+  41:Core/Src/main.c **** 
+  42:Core/Src/main.c **** /* USER CODE END PM */
+  43:Core/Src/main.c **** 
+  44:Core/Src/main.c **** /* Private variables ---------------------------------------------------------*/
+  45:Core/Src/main.c **** osThreadId defaultTaskHandle;
   46:Core/Src/main.c **** /* USER CODE BEGIN PV */
-  47:Core/Src/main.c **** 
-  48:Core/Src/main.c **** /* USER CODE END PV */
+  47:Core/Src/main.c **** TaskHandle_t task1Handle = NULL;
+  48:Core/Src/main.c **** TaskHandle_t task2Handle = NULL;
   49:Core/Src/main.c **** 
-  50:Core/Src/main.c **** /* Private function prototypes -----------------------------------------------*/
-  51:Core/Src/main.c **** void SystemClock_Config(void);
-  52:Core/Src/main.c **** static void MX_GPIO_Init(void);
-  53:Core/Src/main.c **** void StartDefaultTask(void const * argument);
-  54:Core/Src/main.c **** void LedFlashTask(void const * argument);
-  55:Core/Src/main.c **** 
-  56:Core/Src/main.c **** /* USER CODE BEGIN PFP */
-  57:Core/Src/main.c **** 
-  58:Core/Src/main.c **** /* USER CODE END PFP */
-  59:Core/Src/main.c **** 
-  60:Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
-  61:Core/Src/main.c **** /* USER CODE BEGIN 0 */
-  62:Core/Src/main.c **** 
-  63:Core/Src/main.c **** /* USER CODE END 0 */
-  64:Core/Src/main.c **** 
-  65:Core/Src/main.c **** /**
-  66:Core/Src/main.c ****   * @brief  The application entry point.
-  67:Core/Src/main.c ****   * @retval int
-  68:Core/Src/main.c ****   */
-  69:Core/Src/main.c **** int main(void)
-  70:Core/Src/main.c **** {
-  71:Core/Src/main.c **** 
-  72:Core/Src/main.c ****   /* USER CODE BEGIN 1 */
-  73:Core/Src/main.c **** 
-  74:Core/Src/main.c ****   /* USER CODE END 1 */
-  75:Core/Src/main.c **** 
-  76:Core/Src/main.c ****   /* MCU Configuration--------------------------------------------------------*/
-  77:Core/Src/main.c **** 
-  78:Core/Src/main.c ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  79:Core/Src/main.c ****   HAL_Init();
+  50:Core/Src/main.c **** /* USER CODE END PV */
+  51:Core/Src/main.c **** 
+  52:Core/Src/main.c **** /* Private function prototypes -----------------------------------------------*/
+  53:Core/Src/main.c **** void SystemClock_Config(void);
+  54:Core/Src/main.c **** static void MX_GPIO_Init(void);
+  55:Core/Src/main.c **** void StartDefaultTask(void const * argument);
+  56:Core/Src/main.c **** 
+  57:Core/Src/main.c **** /* USER CODE BEGIN PFP */
+  58:Core/Src/main.c **** 
+  59:Core/Src/main.c **** /* USER CODE END PFP */
+  60:Core/Src/main.c **** 
+  61:Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
+  62:Core/Src/main.c **** /* USER CODE BEGIN 0 */
+  63:Core/Src/main.c **** void Task1Handler (void *params);
+  64:Core/Src/main.c **** void Task2Handler (void *params);
+  65:Core/Src/main.c **** 
+  66:Core/Src/main.c **** /* USER CODE END 0 */
+  67:Core/Src/main.c **** 
+  68:Core/Src/main.c **** /**
+  69:Core/Src/main.c ****   * @brief  The application entry point.
+  70:Core/Src/main.c ****   * @retval int
+  71:Core/Src/main.c ****   */
+  72:Core/Src/main.c **** int main(void)
+  73:Core/Src/main.c **** {
+  74:Core/Src/main.c **** 
+  75:Core/Src/main.c ****   /* USER CODE BEGIN 1 */
+  76:Core/Src/main.c **** 
+  77:Core/Src/main.c ****   /* USER CODE END 1 */
+  78:Core/Src/main.c **** 
+  79:Core/Src/main.c ****   /* MCU Configuration--------------------------------------------------------*/
   80:Core/Src/main.c **** 
-  81:Core/Src/main.c ****   /* USER CODE BEGIN Init */
-  82:Core/Src/main.c **** 
-  83:Core/Src/main.c ****   /* USER CODE END Init */
-  84:Core/Src/main.c **** 
-  85:Core/Src/main.c ****   /* Configure the system clock */
-  86:Core/Src/main.c ****   SystemClock_Config();
+  81:Core/Src/main.c ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  82:Core/Src/main.c ****   HAL_Init();
+  83:Core/Src/main.c **** 
+  84:Core/Src/main.c ****   /* USER CODE BEGIN Init */
+  85:Core/Src/main.c **** 
+  86:Core/Src/main.c ****   /* USER CODE END Init */
   87:Core/Src/main.c **** 
-  88:Core/Src/main.c ****   /* USER CODE BEGIN SysInit */
-ARM GAS  /tmp/ccNZ0j2q.s 			page 3
+  88:Core/Src/main.c ****   /* Configure the system clock */
+ARM GAS  /tmp/cc9VWErv.s 			page 3
 
 
-  89:Core/Src/main.c **** 
-  90:Core/Src/main.c ****   /* USER CODE END SysInit */
-  91:Core/Src/main.c **** 
-  92:Core/Src/main.c ****   /* Initialize all configured peripherals */
-  93:Core/Src/main.c ****   MX_GPIO_Init();
-  94:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
-  95:Core/Src/main.c **** 
-  96:Core/Src/main.c ****   /* USER CODE END 2 */
-  97:Core/Src/main.c **** 
-  98:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_MUTEX */
-  99:Core/Src/main.c ****   /* add mutexes, ... */
- 100:Core/Src/main.c ****   /* USER CODE END RTOS_MUTEX */
- 101:Core/Src/main.c **** 
- 102:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_SEMAPHORES */
- 103:Core/Src/main.c ****   /* add semaphores, ... */
- 104:Core/Src/main.c ****   /* USER CODE END RTOS_SEMAPHORES */
- 105:Core/Src/main.c **** 
- 106:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_TIMERS */
- 107:Core/Src/main.c ****   /* start timers, add new ones, ... */
- 108:Core/Src/main.c ****   /* USER CODE END RTOS_TIMERS */
- 109:Core/Src/main.c **** 
- 110:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_QUEUES */
- 111:Core/Src/main.c ****   /* add queues, ... */
- 112:Core/Src/main.c ****   /* USER CODE END RTOS_QUEUES */
- 113:Core/Src/main.c **** 
- 114:Core/Src/main.c ****   /* Create the thread(s) */
- 115:Core/Src/main.c ****   /* definition and creation of defaultTask */
- 116:Core/Src/main.c ****   osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
- 117:Core/Src/main.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+  89:Core/Src/main.c ****   SystemClock_Config();
+  90:Core/Src/main.c **** 
+  91:Core/Src/main.c ****   /* USER CODE BEGIN SysInit */
+  92:Core/Src/main.c **** 
+  93:Core/Src/main.c ****   /* USER CODE END SysInit */
+  94:Core/Src/main.c **** 
+  95:Core/Src/main.c ****   /* Initialize all configured peripherals */
+  96:Core/Src/main.c ****   MX_GPIO_Init();
+  97:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
+  98:Core/Src/main.c ****   xTaskCreate(Task1Handler, "Task 1", configMINIMAL_STACK_SIZE, NULL, 4, &task1Handle);
+  99:Core/Src/main.c ****   xTaskCreate(Task2Handler, "Task 2", configMINIMAL_STACK_SIZE, NULL, 3, &task2Handle);
+ 100:Core/Src/main.c **** 
+ 101:Core/Src/main.c ****   /* USER CODE END 2 */
+ 102:Core/Src/main.c **** 
+ 103:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_MUTEX */
+ 104:Core/Src/main.c ****   /* add mutexes, ... */
+ 105:Core/Src/main.c ****   /* USER CODE END RTOS_MUTEX */
+ 106:Core/Src/main.c **** 
+ 107:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_SEMAPHORES */
+ 108:Core/Src/main.c ****   /* add semaphores, ... */
+ 109:Core/Src/main.c ****   /* USER CODE END RTOS_SEMAPHORES */
+ 110:Core/Src/main.c **** 
+ 111:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_TIMERS */
+ 112:Core/Src/main.c ****   /* start timers, add new ones, ... */
+ 113:Core/Src/main.c ****   /* USER CODE END RTOS_TIMERS */
+ 114:Core/Src/main.c **** 
+ 115:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_QUEUES */
+ 116:Core/Src/main.c ****   /* add queues, ... */
+ 117:Core/Src/main.c ****   /* USER CODE END RTOS_QUEUES */
  118:Core/Src/main.c **** 
- 119:Core/Src/main.c ****   /* definition and creation of ledTask */
- 120:Core/Src/main.c ****   osThreadDef(ledTask, LedFlashTask, osPriorityNormal, 0, 128);
- 121:Core/Src/main.c ****   ledTaskHandle = osThreadCreate(osThread(ledTask), NULL);
- 122:Core/Src/main.c **** 
- 123:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_THREADS */
- 124:Core/Src/main.c ****   /* add threads, ... */
- 125:Core/Src/main.c ****   /* USER CODE END RTOS_THREADS */
- 126:Core/Src/main.c **** 
- 127:Core/Src/main.c ****   /* Start scheduler */
- 128:Core/Src/main.c ****   osKernelStart();
- 129:Core/Src/main.c **** 
- 130:Core/Src/main.c ****   /* We should never get here as control is now taken by the scheduler */
- 131:Core/Src/main.c **** 
- 132:Core/Src/main.c ****   /* Infinite loop */
- 133:Core/Src/main.c ****   /* USER CODE BEGIN WHILE */
- 134:Core/Src/main.c ****   while (1)
- 135:Core/Src/main.c ****   {
- 136:Core/Src/main.c ****     /* USER CODE END WHILE */
- 137:Core/Src/main.c **** 
- 138:Core/Src/main.c ****     /* USER CODE BEGIN 3 */
- 139:Core/Src/main.c ****   }
- 140:Core/Src/main.c ****   /* USER CODE END 3 */
- 141:Core/Src/main.c **** }
- 142:Core/Src/main.c **** 
- 143:Core/Src/main.c **** /**
- 144:Core/Src/main.c ****   * @brief System Clock Configuration
- 145:Core/Src/main.c ****   * @retval None
-ARM GAS  /tmp/ccNZ0j2q.s 			page 4
+ 119:Core/Src/main.c ****   /* Create the thread(s) */
+ 120:Core/Src/main.c ****   /* definition and creation of defaultTask */
+ 121:Core/Src/main.c ****   osThreadDef(defaultTask, StartDefaultTask, osPriorityNormal, 0, 128);
+ 122:Core/Src/main.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+ 123:Core/Src/main.c **** 
+ 124:Core/Src/main.c ****   /* USER CODE BEGIN RTOS_THREADS */
+ 125:Core/Src/main.c ****   /* add threads, ... */
+ 126:Core/Src/main.c ****   /* USER CODE END RTOS_THREADS */
+ 127:Core/Src/main.c **** 
+ 128:Core/Src/main.c ****   /* Start scheduler */
+ 129:Core/Src/main.c ****   vTaskStartScheduler();
+ 130:Core/Src/main.c **** 
+ 131:Core/Src/main.c ****   /* We should never get here as control is now taken by the scheduler */
+ 132:Core/Src/main.c **** 
+ 133:Core/Src/main.c ****   /* Infinite loop */
+ 134:Core/Src/main.c ****   /* USER CODE BEGIN WHILE */
+ 135:Core/Src/main.c ****   while (1)
+ 136:Core/Src/main.c ****   {
+ 137:Core/Src/main.c ****     /* USER CODE END WHILE */
+ 138:Core/Src/main.c **** 
+ 139:Core/Src/main.c ****     /* USER CODE BEGIN 3 */
+ 140:Core/Src/main.c ****   }
+ 141:Core/Src/main.c ****   /* USER CODE END 3 */
+ 142:Core/Src/main.c **** }
+ 143:Core/Src/main.c **** 
+ 144:Core/Src/main.c **** /**
+ 145:Core/Src/main.c ****   * @brief System Clock Configuration
+ARM GAS  /tmp/cc9VWErv.s 			page 4
 
 
- 146:Core/Src/main.c ****   */
- 147:Core/Src/main.c **** void SystemClock_Config(void)
- 148:Core/Src/main.c **** {
- 149:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
- 150:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 151:Core/Src/main.c **** 
- 152:Core/Src/main.c ****   /** Configure the main internal regulator output voltage
- 153:Core/Src/main.c ****   */
- 154:Core/Src/main.c ****   __HAL_RCC_PWR_CLK_ENABLE();
- 155:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
- 156:Core/Src/main.c **** 
- 157:Core/Src/main.c ****   /** Initializes the RCC Oscillators according to the specified parameters
- 158:Core/Src/main.c ****   * in the RCC_OscInitTypeDef structure.
- 159:Core/Src/main.c ****   */
- 160:Core/Src/main.c ****   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
- 161:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 162:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 163:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
- 164:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 165:Core/Src/main.c ****   {
- 166:Core/Src/main.c ****     Error_Handler();
- 167:Core/Src/main.c ****   }
- 168:Core/Src/main.c **** 
- 169:Core/Src/main.c ****   /** Initializes the CPU, AHB and APB buses clocks
- 170:Core/Src/main.c ****   */
- 171:Core/Src/main.c ****   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
- 172:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
- 173:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
- 174:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
- 175:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
- 176:Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
- 177:Core/Src/main.c **** 
- 178:Core/Src/main.c ****   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
- 179:Core/Src/main.c ****   {
- 180:Core/Src/main.c ****     Error_Handler();
- 181:Core/Src/main.c ****   }
- 182:Core/Src/main.c **** }
- 183:Core/Src/main.c **** 
- 184:Core/Src/main.c **** /**
- 185:Core/Src/main.c ****   * @brief GPIO Initialization Function
- 186:Core/Src/main.c ****   * @param None
- 187:Core/Src/main.c ****   * @retval None
- 188:Core/Src/main.c ****   */
- 189:Core/Src/main.c **** static void MX_GPIO_Init(void)
- 190:Core/Src/main.c **** {
-  28              		.loc 1 190 1 view -0
+ 146:Core/Src/main.c ****   * @retval None
+ 147:Core/Src/main.c ****   */
+ 148:Core/Src/main.c **** void SystemClock_Config(void)
+ 149:Core/Src/main.c **** {
+ 150:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+ 151:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 152:Core/Src/main.c **** 
+ 153:Core/Src/main.c ****   /** Configure the main internal regulator output voltage
+ 154:Core/Src/main.c ****   */
+ 155:Core/Src/main.c ****   __HAL_RCC_PWR_CLK_ENABLE();
+ 156:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+ 157:Core/Src/main.c **** 
+ 158:Core/Src/main.c ****   /** Initializes the RCC Oscillators according to the specified parameters
+ 159:Core/Src/main.c ****   * in the RCC_OscInitTypeDef structure.
+ 160:Core/Src/main.c ****   */
+ 161:Core/Src/main.c ****   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+ 162:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 163:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 164:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+ 165:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 166:Core/Src/main.c ****   {
+ 167:Core/Src/main.c ****     Error_Handler();
+ 168:Core/Src/main.c ****   }
+ 169:Core/Src/main.c **** 
+ 170:Core/Src/main.c ****   /** Initializes the CPU, AHB and APB buses clocks
+ 171:Core/Src/main.c ****   */
+ 172:Core/Src/main.c ****   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+ 173:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+ 174:Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
+ 175:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+ 176:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+ 177:Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+ 178:Core/Src/main.c **** 
+ 179:Core/Src/main.c ****   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
+ 180:Core/Src/main.c ****   {
+ 181:Core/Src/main.c ****     Error_Handler();
+ 182:Core/Src/main.c ****   }
+ 183:Core/Src/main.c **** }
+ 184:Core/Src/main.c **** 
+ 185:Core/Src/main.c **** /**
+ 186:Core/Src/main.c ****   * @brief GPIO Initialization Function
+ 187:Core/Src/main.c ****   * @param None
+ 188:Core/Src/main.c ****   * @retval None
+ 189:Core/Src/main.c ****   */
+ 190:Core/Src/main.c **** static void MX_GPIO_Init(void)
+ 191:Core/Src/main.c **** {
+  28              		.loc 1 191 1 view -0
   29              		.cfi_startproc
-  30              		@ args = 0, pretend = 0, frame = 24
+  30              		@ args = 0, pretend = 0, frame = 32
   31              		@ frame_needed = 0, uses_anonymous_args = 0
-  32 0000 30B5     		push	{r4, r5, lr}
+  32 0000 70B5     		push	{r4, r5, r6, lr}
   33              	.LCFI0:
-  34              		.cfi_def_cfa_offset 12
-  35              		.cfi_offset 4, -12
-  36              		.cfi_offset 5, -8
-  37              		.cfi_offset 14, -4
-  38 0002 87B0     		sub	sp, sp, #28
-  39              	.LCFI1:
-ARM GAS  /tmp/ccNZ0j2q.s 			page 5
+  34              		.cfi_def_cfa_offset 16
+  35              		.cfi_offset 4, -16
+  36              		.cfi_offset 5, -12
+  37              		.cfi_offset 6, -8
+  38              		.cfi_offset 14, -4
+ARM GAS  /tmp/cc9VWErv.s 			page 5
 
 
-  40              		.cfi_def_cfa_offset 40
- 191:Core/Src/main.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
-  41              		.loc 1 191 3 view .LVU1
-  42              		.loc 1 191 20 is_stmt 0 view .LVU2
-  43 0004 0024     		movs	r4, #0
-  44 0006 0194     		str	r4, [sp, #4]
-  45 0008 0294     		str	r4, [sp, #8]
-  46 000a 0394     		str	r4, [sp, #12]
-  47 000c 0494     		str	r4, [sp, #16]
-  48 000e 0594     		str	r4, [sp, #20]
- 192:Core/Src/main.c ****   /* USER CODE BEGIN MX_GPIO_Init_1 */
- 193:Core/Src/main.c **** 
- 194:Core/Src/main.c ****   /* USER CODE END MX_GPIO_Init_1 */
- 195:Core/Src/main.c **** 
- 196:Core/Src/main.c ****   /* GPIO Ports Clock Enable */
- 197:Core/Src/main.c ****   __HAL_RCC_GPIOD_CLK_ENABLE();
-  49              		.loc 1 197 3 is_stmt 1 view .LVU3
-  50              	.LBB4:
-  51              		.loc 1 197 3 view .LVU4
-  52 0010 0094     		str	r4, [sp]
-  53              		.loc 1 197 3 view .LVU5
-  54 0012 0F4B     		ldr	r3, .L3
-  55 0014 1A6B     		ldr	r2, [r3, #48]
-  56 0016 42F00802 		orr	r2, r2, #8
-  57 001a 1A63     		str	r2, [r3, #48]
-  58              		.loc 1 197 3 view .LVU6
-  59 001c 1B6B     		ldr	r3, [r3, #48]
-  60 001e 03F00803 		and	r3, r3, #8
-  61 0022 0093     		str	r3, [sp]
-  62              		.loc 1 197 3 view .LVU7
-  63 0024 009B     		ldr	r3, [sp]
-  64              	.LBE4:
-  65              		.loc 1 197 3 view .LVU8
- 198:Core/Src/main.c **** 
- 199:Core/Src/main.c ****   /*Configure GPIO pin Output Level */
- 200:Core/Src/main.c ****   HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15, GPIO_PIN_RESET);
-  66              		.loc 1 200 3 view .LVU9
-  67 0026 0B4D     		ldr	r5, .L3+4
-  68 0028 2246     		mov	r2, r4
-  69 002a 4FF47041 		mov	r1, #61440
-  70 002e 2846     		mov	r0, r5
-  71 0030 FFF7FEFF 		bl	HAL_GPIO_WritePin
-  72              	.LVL0:
- 201:Core/Src/main.c **** 
- 202:Core/Src/main.c ****   /*Configure GPIO pins : PD12 PD13 PD14 PD15 */
- 203:Core/Src/main.c ****   GPIO_InitStruct.Pin = GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15;
-  73              		.loc 1 203 3 view .LVU10
-  74              		.loc 1 203 23 is_stmt 0 view .LVU11
-  75 0034 4FF47043 		mov	r3, #61440
-  76 0038 0193     		str	r3, [sp, #4]
- 204:Core/Src/main.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  77              		.loc 1 204 3 is_stmt 1 view .LVU12
-  78              		.loc 1 204 24 is_stmt 0 view .LVU13
-  79 003a 0123     		movs	r3, #1
-  80 003c 0293     		str	r3, [sp, #8]
- 205:Core/Src/main.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  81              		.loc 1 205 3 is_stmt 1 view .LVU14
-ARM GAS  /tmp/ccNZ0j2q.s 			page 6
+  39 0002 88B0     		sub	sp, sp, #32
+  40              	.LCFI1:
+  41              		.cfi_def_cfa_offset 48
+ 192:Core/Src/main.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+  42              		.loc 1 192 3 view .LVU1
+  43              		.loc 1 192 20 is_stmt 0 view .LVU2
+  44 0004 0024     		movs	r4, #0
+  45 0006 0394     		str	r4, [sp, #12]
+  46 0008 0494     		str	r4, [sp, #16]
+  47 000a 0594     		str	r4, [sp, #20]
+  48 000c 0694     		str	r4, [sp, #24]
+  49 000e 0794     		str	r4, [sp, #28]
+ 193:Core/Src/main.c ****   /* USER CODE BEGIN MX_GPIO_Init_1 */
+ 194:Core/Src/main.c **** 
+ 195:Core/Src/main.c ****   /* USER CODE END MX_GPIO_Init_1 */
+ 196:Core/Src/main.c **** 
+ 197:Core/Src/main.c ****   /* GPIO Ports Clock Enable */
+ 198:Core/Src/main.c ****   __HAL_RCC_GPIOA_CLK_ENABLE();
+  50              		.loc 1 198 3 is_stmt 1 view .LVU3
+  51              	.LBB4:
+  52              		.loc 1 198 3 view .LVU4
+  53 0010 0194     		str	r4, [sp, #4]
+  54              		.loc 1 198 3 view .LVU5
+  55 0012 174B     		ldr	r3, .L3
+  56 0014 1A6B     		ldr	r2, [r3, #48]
+  57 0016 42F00102 		orr	r2, r2, #1
+  58 001a 1A63     		str	r2, [r3, #48]
+  59              		.loc 1 198 3 view .LVU6
+  60 001c 1A6B     		ldr	r2, [r3, #48]
+  61 001e 02F00102 		and	r2, r2, #1
+  62 0022 0192     		str	r2, [sp, #4]
+  63              		.loc 1 198 3 view .LVU7
+  64 0024 019A     		ldr	r2, [sp, #4]
+  65              	.LBE4:
+  66              		.loc 1 198 3 view .LVU8
+ 199:Core/Src/main.c ****   __HAL_RCC_GPIOD_CLK_ENABLE();
+  67              		.loc 1 199 3 view .LVU9
+  68              	.LBB5:
+  69              		.loc 1 199 3 view .LVU10
+  70 0026 0294     		str	r4, [sp, #8]
+  71              		.loc 1 199 3 view .LVU11
+  72 0028 1A6B     		ldr	r2, [r3, #48]
+  73 002a 42F00802 		orr	r2, r2, #8
+  74 002e 1A63     		str	r2, [r3, #48]
+  75              		.loc 1 199 3 view .LVU12
+  76 0030 1B6B     		ldr	r3, [r3, #48]
+  77 0032 03F00803 		and	r3, r3, #8
+  78 0036 0293     		str	r3, [sp, #8]
+  79              		.loc 1 199 3 view .LVU13
+  80 0038 029B     		ldr	r3, [sp, #8]
+  81              	.LBE5:
+  82              		.loc 1 199 3 view .LVU14
+ 200:Core/Src/main.c **** 
+ 201:Core/Src/main.c ****   /*Configure GPIO pin Output Level */
+ 202:Core/Src/main.c ****   HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15, GPIO_PIN_RESET);
+  83              		.loc 1 202 3 view .LVU15
+  84 003a 0E4D     		ldr	r5, .L3+4
+ARM GAS  /tmp/cc9VWErv.s 			page 6
 
 
-  82              		.loc 1 205 24 is_stmt 0 view .LVU15
-  83 003e 0394     		str	r4, [sp, #12]
- 206:Core/Src/main.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  84              		.loc 1 206 3 is_stmt 1 view .LVU16
-  85              		.loc 1 206 25 is_stmt 0 view .LVU17
-  86 0040 0494     		str	r4, [sp, #16]
- 207:Core/Src/main.c ****   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
-  87              		.loc 1 207 3 is_stmt 1 view .LVU18
-  88 0042 01A9     		add	r1, sp, #4
-  89 0044 2846     		mov	r0, r5
-  90 0046 FFF7FEFF 		bl	HAL_GPIO_Init
-  91              	.LVL1:
- 208:Core/Src/main.c **** 
- 209:Core/Src/main.c ****   /* USER CODE BEGIN MX_GPIO_Init_2 */
- 210:Core/Src/main.c **** 
- 211:Core/Src/main.c ****   /* USER CODE END MX_GPIO_Init_2 */
- 212:Core/Src/main.c **** }
-  92              		.loc 1 212 1 is_stmt 0 view .LVU19
-  93 004a 07B0     		add	sp, sp, #28
-  94              	.LCFI2:
-  95              		.cfi_def_cfa_offset 12
-  96              		@ sp needed
-  97 004c 30BD     		pop	{r4, r5, pc}
-  98              	.L4:
-  99 004e 00BF     		.align	2
- 100              	.L3:
- 101 0050 00380240 		.word	1073887232
- 102 0054 000C0240 		.word	1073875968
- 103              		.cfi_endproc
- 104              	.LFE141:
- 106              		.section	.text.StartDefaultTask,"ax",%progbits
- 107              		.align	1
- 108              		.global	StartDefaultTask
- 109              		.syntax unified
- 110              		.thumb
- 111              		.thumb_func
- 113              	StartDefaultTask:
- 114              	.LFB142:
- 213:Core/Src/main.c **** 
- 214:Core/Src/main.c **** /* USER CODE BEGIN 4 */
- 215:Core/Src/main.c **** 
- 216:Core/Src/main.c **** /* USER CODE END 4 */
- 217:Core/Src/main.c **** 
- 218:Core/Src/main.c **** /* USER CODE BEGIN Header_StartDefaultTask */
- 219:Core/Src/main.c **** /**
- 220:Core/Src/main.c ****   * @brief  Function implementing the defaultTask thread.
- 221:Core/Src/main.c ****   * @param  argument: Not used
- 222:Core/Src/main.c ****   * @retval None
- 223:Core/Src/main.c ****   */
- 224:Core/Src/main.c **** /* USER CODE END Header_StartDefaultTask */
- 225:Core/Src/main.c **** void StartDefaultTask(void const * argument)
- 226:Core/Src/main.c **** {
- 115              		.loc 1 226 1 is_stmt 1 view -0
- 116              		.cfi_startproc
- 117              		@ Volatile: function does not return.
- 118              		@ args = 0, pretend = 0, frame = 0
- 119              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccNZ0j2q.s 			page 7
+  85 003c 2246     		mov	r2, r4
+  86 003e 4FF47041 		mov	r1, #61440
+  87 0042 2846     		mov	r0, r5
+  88 0044 FFF7FEFF 		bl	HAL_GPIO_WritePin
+  89              	.LVL0:
+ 203:Core/Src/main.c **** 
+ 204:Core/Src/main.c ****   /*Configure GPIO pin : PA0 */
+ 205:Core/Src/main.c ****   GPIO_InitStruct.Pin = GPIO_PIN_0;
+  90              		.loc 1 205 3 view .LVU16
+  91              		.loc 1 205 23 is_stmt 0 view .LVU17
+  92 0048 0126     		movs	r6, #1
+  93 004a 0396     		str	r6, [sp, #12]
+ 206:Core/Src/main.c ****   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  94              		.loc 1 206 3 is_stmt 1 view .LVU18
+  95              		.loc 1 206 24 is_stmt 0 view .LVU19
+  96 004c 0494     		str	r4, [sp, #16]
+ 207:Core/Src/main.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+  97              		.loc 1 207 3 is_stmt 1 view .LVU20
+  98              		.loc 1 207 24 is_stmt 0 view .LVU21
+  99 004e 0594     		str	r4, [sp, #20]
+ 208:Core/Src/main.c ****   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 100              		.loc 1 208 3 is_stmt 1 view .LVU22
+ 101 0050 03A9     		add	r1, sp, #12
+ 102 0052 0948     		ldr	r0, .L3+8
+ 103 0054 FFF7FEFF 		bl	HAL_GPIO_Init
+ 104              	.LVL1:
+ 209:Core/Src/main.c **** 
+ 210:Core/Src/main.c ****   /*Configure GPIO pins : PD12 PD13 PD14 PD15 */
+ 211:Core/Src/main.c ****   GPIO_InitStruct.Pin = GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15;
+ 105              		.loc 1 211 3 view .LVU23
+ 106              		.loc 1 211 23 is_stmt 0 view .LVU24
+ 107 0058 4FF47043 		mov	r3, #61440
+ 108 005c 0393     		str	r3, [sp, #12]
+ 212:Core/Src/main.c ****   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+ 109              		.loc 1 212 3 is_stmt 1 view .LVU25
+ 110              		.loc 1 212 24 is_stmt 0 view .LVU26
+ 111 005e 0496     		str	r6, [sp, #16]
+ 213:Core/Src/main.c ****   GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 112              		.loc 1 213 3 is_stmt 1 view .LVU27
+ 113              		.loc 1 213 24 is_stmt 0 view .LVU28
+ 114 0060 0594     		str	r4, [sp, #20]
+ 214:Core/Src/main.c ****   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 115              		.loc 1 214 3 is_stmt 1 view .LVU29
+ 116              		.loc 1 214 25 is_stmt 0 view .LVU30
+ 117 0062 0694     		str	r4, [sp, #24]
+ 215:Core/Src/main.c ****   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+ 118              		.loc 1 215 3 is_stmt 1 view .LVU31
+ 119 0064 03A9     		add	r1, sp, #12
+ 120 0066 2846     		mov	r0, r5
+ 121 0068 FFF7FEFF 		bl	HAL_GPIO_Init
+ 122              	.LVL2:
+ 216:Core/Src/main.c **** 
+ 217:Core/Src/main.c ****   /* USER CODE BEGIN MX_GPIO_Init_2 */
+ 218:Core/Src/main.c **** 
+ 219:Core/Src/main.c ****   /* USER CODE END MX_GPIO_Init_2 */
+ 220:Core/Src/main.c **** }
+ 123              		.loc 1 220 1 is_stmt 0 view .LVU32
+ARM GAS  /tmp/cc9VWErv.s 			page 7
 
 
- 120              	.LVL2:
- 121              		.loc 1 226 1 is_stmt 0 view .LVU21
- 122 0000 08B5     		push	{r3, lr}
- 123              	.LCFI3:
- 124              		.cfi_def_cfa_offset 8
- 125              		.cfi_offset 3, -8
- 126              		.cfi_offset 14, -4
- 127              	.LVL3:
- 128              	.L6:
- 227:Core/Src/main.c ****   /* USER CODE BEGIN 5 */
- 228:Core/Src/main.c ****   /* Infinite loop */
- 229:Core/Src/main.c ****   for(;;)
- 129              		.loc 1 229 3 is_stmt 1 view .LVU22
- 230:Core/Src/main.c ****   {
- 231:Core/Src/main.c ****     osDelay(1);
- 130              		.loc 1 231 5 discriminator 1 view .LVU23
- 131 0002 0120     		movs	r0, #1
- 132 0004 FFF7FEFF 		bl	osDelay
- 133              	.LVL4:
- 229:Core/Src/main.c ****   {
- 134              		.loc 1 229 3 view .LVU24
- 135 0008 FBE7     		b	.L6
- 136              		.cfi_endproc
- 137              	.LFE142:
- 139              		.section	.text.LedFlashTask,"ax",%progbits
- 140              		.align	1
- 141              		.global	LedFlashTask
- 142              		.syntax unified
- 143              		.thumb
- 144              		.thumb_func
- 146              	LedFlashTask:
- 147              	.LFB143:
- 232:Core/Src/main.c ****   }
- 233:Core/Src/main.c ****   /* USER CODE END 5 */
- 234:Core/Src/main.c **** }
- 235:Core/Src/main.c **** 
- 236:Core/Src/main.c **** /* USER CODE BEGIN Header_LedFlashTask */
- 237:Core/Src/main.c **** /**
- 238:Core/Src/main.c **** * @brief Function implementing the ledTask thread.
- 239:Core/Src/main.c **** * @param argument: Not used
- 240:Core/Src/main.c **** * @retval None
- 241:Core/Src/main.c **** */
- 242:Core/Src/main.c **** /* USER CODE END Header_LedFlashTask */
- 243:Core/Src/main.c **** void LedFlashTask(void const * argument)
+ 124 006c 08B0     		add	sp, sp, #32
+ 125              	.LCFI2:
+ 126              		.cfi_def_cfa_offset 16
+ 127              		@ sp needed
+ 128 006e 70BD     		pop	{r4, r5, r6, pc}
+ 129              	.L4:
+ 130              		.align	2
+ 131              	.L3:
+ 132 0070 00380240 		.word	1073887232
+ 133 0074 000C0240 		.word	1073875968
+ 134 0078 00000240 		.word	1073872896
+ 135              		.cfi_endproc
+ 136              	.LFE141:
+ 138              		.section	.text.Task1Handler,"ax",%progbits
+ 139              		.align	1
+ 140              		.global	Task1Handler
+ 141              		.syntax unified
+ 142              		.thumb
+ 143              		.thumb_func
+ 145              	Task1Handler:
+ 146              	.LFB142:
+ 221:Core/Src/main.c **** 
+ 222:Core/Src/main.c **** /* USER CODE BEGIN 4 */
+ 223:Core/Src/main.c **** 
+ 224:Core/Src/main.c **** void Task1Handler (void *params)
+ 225:Core/Src/main.c **** {
+ 147              		.loc 1 225 1 is_stmt 1 view -0
+ 148              		.cfi_startproc
+ 149              		@ args = 0, pretend = 0, frame = 0
+ 150              		@ frame_needed = 0, uses_anonymous_args = 0
+ 151              	.LVL3:
+ 152              		.loc 1 225 1 is_stmt 0 view .LVU34
+ 153 0000 10B5     		push	{r4, lr}
+ 154              	.LCFI3:
+ 155              		.cfi_def_cfa_offset 8
+ 156              		.cfi_offset 4, -8
+ 157              		.cfi_offset 14, -4
+ 158              	.LVL4:
+ 159              	.L9:
+ 226:Core/Src/main.c ****   for (;;)
+ 160              		.loc 1 226 3 is_stmt 1 view .LVU35
+ 227:Core/Src/main.c ****   {
+ 228:Core/Src/main.c ****     HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13);
+ 161              		.loc 1 228 5 view .LVU36
+ 162 0002 4FF44051 		mov	r1, #12288
+ 163 0006 0D48     		ldr	r0, .L11
+ 164 0008 FFF7FEFF 		bl	HAL_GPIO_TogglePin
+ 165              	.LVL5:
+ 229:Core/Src/main.c **** 
+ 230:Core/Src/main.c ****     for (int i = 0; i < 50; i++)
+ 166              		.loc 1 230 5 view .LVU37
+ 167              	.LBB6:
+ 168              		.loc 1 230 10 view .LVU38
+ 169              		.loc 1 230 14 is_stmt 0 view .LVU39
+ 170 000c 0024     		movs	r4, #0
+ 171              		.loc 1 230 5 view .LVU40
+ 172 000e 03E0     		b	.L6
+ARM GAS  /tmp/cc9VWErv.s 			page 8
+
+
+ 173              	.LVL6:
+ 174              	.L7:
+ 231:Core/Src/main.c ****     {
+ 232:Core/Src/main.c ****       if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET)
+ 233:Core/Src/main.c ****       {
+ 234:Core/Src/main.c ****         HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
+ 235:Core/Src/main.c ****         vTaskDelete(NULL);
+ 236:Core/Src/main.c ****       }
+ 237:Core/Src/main.c ****       vTaskDelay(pdMS_TO_TICKS(20));
+ 175              		.loc 1 237 7 is_stmt 1 view .LVU41
+ 176 0010 1420     		movs	r0, #20
+ 177 0012 FFF7FEFF 		bl	vTaskDelay
+ 178              	.LVL7:
+ 230:Core/Src/main.c ****     {
+ 179              		.loc 1 230 30 discriminator 2 view .LVU42
+ 180 0016 0134     		adds	r4, r4, #1
+ 181              	.LVL8:
+ 182              	.L6:
+ 230:Core/Src/main.c ****     {
+ 183              		.loc 1 230 23 discriminator 1 view .LVU43
+ 184 0018 312C     		cmp	r4, #49
+ 185 001a F2DC     		bgt	.L9
+ 232:Core/Src/main.c ****       {
+ 186              		.loc 1 232 7 view .LVU44
+ 232:Core/Src/main.c ****       {
+ 187              		.loc 1 232 11 is_stmt 0 view .LVU45
+ 188 001c 0121     		movs	r1, #1
+ 189 001e 0848     		ldr	r0, .L11+4
+ 190 0020 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 191              	.LVL9:
+ 232:Core/Src/main.c ****       {
+ 192              		.loc 1 232 10 discriminator 1 view .LVU46
+ 193 0024 0128     		cmp	r0, #1
+ 194 0026 F3D1     		bne	.L7
+ 234:Core/Src/main.c ****         vTaskDelete(NULL);
+ 195              		.loc 1 234 9 is_stmt 1 view .LVU47
+ 196 0028 0022     		movs	r2, #0
+ 197 002a 4FF44051 		mov	r1, #12288
+ 198 002e 0348     		ldr	r0, .L11
+ 199 0030 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 200              	.LVL10:
+ 235:Core/Src/main.c ****       }
+ 201              		.loc 1 235 9 view .LVU48
+ 202 0034 0020     		movs	r0, #0
+ 203 0036 FFF7FEFF 		bl	vTaskDelete
+ 204              	.LVL11:
+ 205 003a E9E7     		b	.L7
+ 206              	.L12:
+ 207              		.align	2
+ 208              	.L11:
+ 209 003c 000C0240 		.word	1073875968
+ 210 0040 00000240 		.word	1073872896
+ 211              	.LBE6:
+ 212              		.cfi_endproc
+ 213              	.LFE142:
+ 215              		.section	.text.Task2Handler,"ax",%progbits
+ 216              		.align	1
+ARM GAS  /tmp/cc9VWErv.s 			page 9
+
+
+ 217              		.global	Task2Handler
+ 218              		.syntax unified
+ 219              		.thumb
+ 220              		.thumb_func
+ 222              	Task2Handler:
+ 223              	.LFB143:
+ 238:Core/Src/main.c ****     }
+ 239:Core/Src/main.c ****     
+ 240:Core/Src/main.c ****   }
+ 241:Core/Src/main.c **** }
+ 242:Core/Src/main.c **** 
+ 243:Core/Src/main.c **** void Task2Handler (void *params)
  244:Core/Src/main.c **** {
- 148              		.loc 1 244 1 view -0
- 149              		.cfi_startproc
- 150              		@ Volatile: function does not return.
- 151              		@ args = 0, pretend = 0, frame = 0
- 152              		@ frame_needed = 0, uses_anonymous_args = 0
- 153              	.LVL5:
- 154              		.loc 1 244 1 is_stmt 0 view .LVU26
- 155 0000 08B5     		push	{r3, lr}
- 156              	.LCFI4:
- 157              		.cfi_def_cfa_offset 8
- 158              		.cfi_offset 3, -8
- 159              		.cfi_offset 14, -4
-ARM GAS  /tmp/ccNZ0j2q.s 			page 8
+ 224              		.loc 1 244 1 view -0
+ 225              		.cfi_startproc
+ 226              		@ Volatile: function does not return.
+ 227              		@ args = 0, pretend = 0, frame = 0
+ 228              		@ frame_needed = 0, uses_anonymous_args = 0
+ 229              	.LVL12:
+ 230              		.loc 1 244 1 is_stmt 0 view .LVU50
+ 231 0000 08B5     		push	{r3, lr}
+ 232              	.LCFI4:
+ 233              		.cfi_def_cfa_offset 8
+ 234              		.cfi_offset 3, -8
+ 235              		.cfi_offset 14, -4
+ 236              	.LVL13:
+ 237              	.L14:
+ 245:Core/Src/main.c ****   for (;;)
+ 238              		.loc 1 245 3 is_stmt 1 view .LVU51
+ 246:Core/Src/main.c ****   {
+ 247:Core/Src/main.c ****     HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_14 | GPIO_PIN_15);
+ 239              		.loc 1 247 5 view .LVU52
+ 240 0002 4FF44041 		mov	r1, #49152
+ 241 0006 0448     		ldr	r0, .L16
+ 242 0008 FFF7FEFF 		bl	HAL_GPIO_TogglePin
+ 243              	.LVL14:
+ 248:Core/Src/main.c ****     vTaskDelay(pdMS_TO_TICKS(500));
+ 244              		.loc 1 248 5 discriminator 1 view .LVU53
+ 245 000c 4FF4FA70 		mov	r0, #500
+ 246 0010 FFF7FEFF 		bl	vTaskDelay
+ 247              	.LVL15:
+ 245:Core/Src/main.c ****   for (;;)
+ 248              		.loc 1 245 3 view .LVU54
+ 249 0014 F5E7     		b	.L14
+ 250              	.L17:
+ 251 0016 00BF     		.align	2
+ 252              	.L16:
+ 253 0018 000C0240 		.word	1073875968
+ 254              		.cfi_endproc
+ 255              	.LFE143:
+ 257              		.section	.text.StartDefaultTask,"ax",%progbits
+ 258              		.align	1
+ 259              		.global	StartDefaultTask
+ 260              		.syntax unified
+ 261              		.thumb
+ 262              		.thumb_func
+ 264              	StartDefaultTask:
+ARM GAS  /tmp/cc9VWErv.s 			page 10
 
 
- 160              	.LVL6:
- 161              	.L9:
- 245:Core/Src/main.c ****   /* USER CODE BEGIN LedFlashTask */
- 246:Core/Src/main.c ****   /* Infinite loop */
- 247:Core/Src/main.c ****   for(;;)
- 162              		.loc 1 247 3 is_stmt 1 view .LVU27
- 248:Core/Src/main.c ****   {
- 249:Core/Src/main.c ****     osDelay(1);
- 163              		.loc 1 249 5 discriminator 1 view .LVU28
- 164 0002 0120     		movs	r0, #1
- 165 0004 FFF7FEFF 		bl	osDelay
- 166              	.LVL7:
- 247:Core/Src/main.c ****   {
- 167              		.loc 1 247 3 view .LVU29
- 168 0008 FBE7     		b	.L9
- 169              		.cfi_endproc
- 170              	.LFE143:
- 172              		.section	.text.HAL_TIM_PeriodElapsedCallback,"ax",%progbits
- 173              		.align	1
- 174              		.global	HAL_TIM_PeriodElapsedCallback
- 175              		.syntax unified
- 176              		.thumb
- 177              		.thumb_func
- 179              	HAL_TIM_PeriodElapsedCallback:
- 180              	.LVL8:
- 181              	.LFB144:
- 250:Core/Src/main.c ****   }
- 251:Core/Src/main.c ****   /* USER CODE END LedFlashTask */
- 252:Core/Src/main.c **** }
- 253:Core/Src/main.c **** 
+ 265              	.LFB144:
+ 249:Core/Src/main.c ****   }
+ 250:Core/Src/main.c **** }
+ 251:Core/Src/main.c **** /* USER CODE END 4 */
+ 252:Core/Src/main.c **** 
+ 253:Core/Src/main.c **** /* USER CODE BEGIN Header_StartDefaultTask */
  254:Core/Src/main.c **** /**
- 255:Core/Src/main.c ****   * @brief  Period elapsed callback in non blocking mode
- 256:Core/Src/main.c ****   * @note   This function is called  when TIM7 interrupt took place, inside
- 257:Core/Src/main.c ****   * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
- 258:Core/Src/main.c ****   * a global variable "uwTick" used as application time base.
- 259:Core/Src/main.c ****   * @param  htim : TIM handle
- 260:Core/Src/main.c ****   * @retval None
- 261:Core/Src/main.c ****   */
- 262:Core/Src/main.c **** void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
- 263:Core/Src/main.c **** {
- 182              		.loc 1 263 1 view -0
- 183              		.cfi_startproc
- 184              		@ args = 0, pretend = 0, frame = 0
- 185              		@ frame_needed = 0, uses_anonymous_args = 0
- 186              		.loc 1 263 1 is_stmt 0 view .LVU31
- 187 0000 08B5     		push	{r3, lr}
- 188              	.LCFI5:
- 189              		.cfi_def_cfa_offset 8
- 190              		.cfi_offset 3, -8
- 191              		.cfi_offset 14, -4
- 264:Core/Src/main.c ****   /* USER CODE BEGIN Callback 0 */
- 265:Core/Src/main.c **** 
- 266:Core/Src/main.c ****   /* USER CODE END Callback 0 */
- 267:Core/Src/main.c ****   if (htim->Instance == TIM7)
- 192              		.loc 1 267 3 is_stmt 1 view .LVU32
- 193              		.loc 1 267 11 is_stmt 0 view .LVU33
- 194 0002 0268     		ldr	r2, [r0]
-ARM GAS  /tmp/ccNZ0j2q.s 			page 9
+ 255:Core/Src/main.c ****   * @brief  Function implementing the defaultTask thread.
+ 256:Core/Src/main.c ****   * @param  argument: Not used
+ 257:Core/Src/main.c ****   * @retval None
+ 258:Core/Src/main.c ****   */
+ 259:Core/Src/main.c **** /* USER CODE END Header_StartDefaultTask */
+ 260:Core/Src/main.c **** void StartDefaultTask(void const * argument)
+ 261:Core/Src/main.c **** {
+ 266              		.loc 1 261 1 view -0
+ 267              		.cfi_startproc
+ 268              		@ Volatile: function does not return.
+ 269              		@ args = 0, pretend = 0, frame = 0
+ 270              		@ frame_needed = 0, uses_anonymous_args = 0
+ 271              	.LVL16:
+ 272              		.loc 1 261 1 is_stmt 0 view .LVU56
+ 273 0000 08B5     		push	{r3, lr}
+ 274              	.LCFI5:
+ 275              		.cfi_def_cfa_offset 8
+ 276              		.cfi_offset 3, -8
+ 277              		.cfi_offset 14, -4
+ 278              	.LVL17:
+ 279              	.L19:
+ 262:Core/Src/main.c ****   /* USER CODE BEGIN 5 */
+ 263:Core/Src/main.c ****   /* Infinite loop */
+ 264:Core/Src/main.c ****   for(;;)
+ 280              		.loc 1 264 3 is_stmt 1 view .LVU57
+ 265:Core/Src/main.c ****   {
+ 266:Core/Src/main.c ****     osDelay(1);
+ 281              		.loc 1 266 5 discriminator 1 view .LVU58
+ 282 0002 0120     		movs	r0, #1
+ 283 0004 FFF7FEFF 		bl	osDelay
+ 284              	.LVL18:
+ 264:Core/Src/main.c ****   {
+ 285              		.loc 1 264 3 view .LVU59
+ 286 0008 FBE7     		b	.L19
+ 287              		.cfi_endproc
+ 288              	.LFE144:
+ 290              		.section	.text.HAL_TIM_PeriodElapsedCallback,"ax",%progbits
+ 291              		.align	1
+ 292              		.global	HAL_TIM_PeriodElapsedCallback
+ 293              		.syntax unified
+ 294              		.thumb
+ 295              		.thumb_func
+ 297              	HAL_TIM_PeriodElapsedCallback:
+ 298              	.LVL19:
+ 299              	.LFB145:
+ 267:Core/Src/main.c ****   }
+ 268:Core/Src/main.c ****   /* USER CODE END 5 */
+ 269:Core/Src/main.c **** }
+ 270:Core/Src/main.c **** 
+ 271:Core/Src/main.c **** /**
+ARM GAS  /tmp/cc9VWErv.s 			page 11
 
 
- 195              		.loc 1 267 6 view .LVU34
- 196 0004 034B     		ldr	r3, .L15
- 197 0006 9A42     		cmp	r2, r3
- 198 0008 00D0     		beq	.L14
- 199              	.LVL9:
- 200              	.L11:
- 268:Core/Src/main.c ****   {
- 269:Core/Src/main.c ****     HAL_IncTick();
- 270:Core/Src/main.c ****   }
- 271:Core/Src/main.c ****   /* USER CODE BEGIN Callback 1 */
- 272:Core/Src/main.c **** 
- 273:Core/Src/main.c ****   /* USER CODE END Callback 1 */
- 274:Core/Src/main.c **** }
- 201              		.loc 1 274 1 view .LVU35
- 202 000a 08BD     		pop	{r3, pc}
- 203              	.LVL10:
- 204              	.L14:
- 269:Core/Src/main.c ****   }
- 205              		.loc 1 269 5 is_stmt 1 view .LVU36
- 206 000c FFF7FEFF 		bl	HAL_IncTick
- 207              	.LVL11:
- 208              		.loc 1 274 1 is_stmt 0 view .LVU37
- 209 0010 FBE7     		b	.L11
- 210              	.L16:
- 211 0012 00BF     		.align	2
- 212              	.L15:
- 213 0014 00140040 		.word	1073746944
- 214              		.cfi_endproc
- 215              	.LFE144:
- 217              		.section	.text.Error_Handler,"ax",%progbits
- 218              		.align	1
- 219              		.global	Error_Handler
- 220              		.syntax unified
- 221              		.thumb
- 222              		.thumb_func
- 224              	Error_Handler:
- 225              	.LFB145:
- 275:Core/Src/main.c **** 
- 276:Core/Src/main.c **** /**
- 277:Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
- 278:Core/Src/main.c ****   * @retval None
- 279:Core/Src/main.c ****   */
- 280:Core/Src/main.c **** void Error_Handler(void)
- 281:Core/Src/main.c **** {
- 226              		.loc 1 281 1 is_stmt 1 view -0
- 227              		.cfi_startproc
- 228              		@ Volatile: function does not return.
- 229              		@ args = 0, pretend = 0, frame = 0
- 230              		@ frame_needed = 0, uses_anonymous_args = 0
- 231              		@ link register save eliminated.
- 282:Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
- 283:Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
- 284:Core/Src/main.c ****   __disable_irq();
- 232              		.loc 1 284 3 view .LVU39
- 233              	.LBB5:
- 234              	.LBI5:
- 235              		.file 2 "Drivers/CMSIS/Include/cmsis_gcc.h"
-ARM GAS  /tmp/ccNZ0j2q.s 			page 10
+ 272:Core/Src/main.c ****   * @brief  Period elapsed callback in non blocking mode
+ 273:Core/Src/main.c ****   * @note   This function is called  when TIM7 interrupt took place, inside
+ 274:Core/Src/main.c ****   * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+ 275:Core/Src/main.c ****   * a global variable "uwTick" used as application time base.
+ 276:Core/Src/main.c ****   * @param  htim : TIM handle
+ 277:Core/Src/main.c ****   * @retval None
+ 278:Core/Src/main.c ****   */
+ 279:Core/Src/main.c **** void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+ 280:Core/Src/main.c **** {
+ 300              		.loc 1 280 1 view -0
+ 301              		.cfi_startproc
+ 302              		@ args = 0, pretend = 0, frame = 0
+ 303              		@ frame_needed = 0, uses_anonymous_args = 0
+ 304              		.loc 1 280 1 is_stmt 0 view .LVU61
+ 305 0000 08B5     		push	{r3, lr}
+ 306              	.LCFI6:
+ 307              		.cfi_def_cfa_offset 8
+ 308              		.cfi_offset 3, -8
+ 309              		.cfi_offset 14, -4
+ 281:Core/Src/main.c ****   /* USER CODE BEGIN Callback 0 */
+ 282:Core/Src/main.c **** 
+ 283:Core/Src/main.c ****   /* USER CODE END Callback 0 */
+ 284:Core/Src/main.c ****   if (htim->Instance == TIM7)
+ 310              		.loc 1 284 3 is_stmt 1 view .LVU62
+ 311              		.loc 1 284 11 is_stmt 0 view .LVU63
+ 312 0002 0268     		ldr	r2, [r0]
+ 313              		.loc 1 284 6 view .LVU64
+ 314 0004 034B     		ldr	r3, .L25
+ 315 0006 9A42     		cmp	r2, r3
+ 316 0008 00D0     		beq	.L24
+ 317              	.LVL20:
+ 318              	.L21:
+ 285:Core/Src/main.c ****   {
+ 286:Core/Src/main.c ****     HAL_IncTick();
+ 287:Core/Src/main.c ****   }
+ 288:Core/Src/main.c ****   /* USER CODE BEGIN Callback 1 */
+ 289:Core/Src/main.c **** 
+ 290:Core/Src/main.c ****   /* USER CODE END Callback 1 */
+ 291:Core/Src/main.c **** }
+ 319              		.loc 1 291 1 view .LVU65
+ 320 000a 08BD     		pop	{r3, pc}
+ 321              	.LVL21:
+ 322              	.L24:
+ 286:Core/Src/main.c ****   }
+ 323              		.loc 1 286 5 is_stmt 1 view .LVU66
+ 324 000c FFF7FEFF 		bl	HAL_IncTick
+ 325              	.LVL22:
+ 326              		.loc 1 291 1 is_stmt 0 view .LVU67
+ 327 0010 FBE7     		b	.L21
+ 328              	.L26:
+ 329 0012 00BF     		.align	2
+ 330              	.L25:
+ 331 0014 00140040 		.word	1073746944
+ 332              		.cfi_endproc
+ 333              	.LFE145:
+ 335              		.section	.text.Error_Handler,"ax",%progbits
+ 336              		.align	1
+ARM GAS  /tmp/cc9VWErv.s 			page 12
 
 
+ 337              		.global	Error_Handler
+ 338              		.syntax unified
+ 339              		.thumb
+ 340              		.thumb_func
+ 342              	Error_Handler:
+ 343              	.LFB146:
+ 292:Core/Src/main.c **** 
+ 293:Core/Src/main.c **** /**
+ 294:Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
+ 295:Core/Src/main.c ****   * @retval None
+ 296:Core/Src/main.c ****   */
+ 297:Core/Src/main.c **** void Error_Handler(void)
+ 298:Core/Src/main.c **** {
+ 344              		.loc 1 298 1 is_stmt 1 view -0
+ 345              		.cfi_startproc
+ 346              		@ Volatile: function does not return.
+ 347              		@ args = 0, pretend = 0, frame = 0
+ 348              		@ frame_needed = 0, uses_anonymous_args = 0
+ 349              		@ link register save eliminated.
+ 299:Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
+ 300:Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
+ 301:Core/Src/main.c ****   __disable_irq();
+ 350              		.loc 1 301 3 view .LVU69
+ 351              	.LBB7:
+ 352              	.LBI7:
+ 353              		.file 2 "Drivers/CMSIS/Include/cmsis_gcc.h"
    1:Drivers/CMSIS/Include/cmsis_gcc.h **** /**************************************************************************//**
    2:Drivers/CMSIS/Include/cmsis_gcc.h ****  * @file     cmsis_gcc.h
    3:Drivers/CMSIS/Include/cmsis_gcc.h ****  * @brief    CMSIS compiler GCC header file
@@ -572,6 +718,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
   29:Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic push
   30:Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wsign-conversion"
   31:Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wconversion"
+ARM GAS  /tmp/cc9VWErv.s 			page 13
+
+
   32:Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wunused-parameter"
   33:Drivers/CMSIS/Include/cmsis_gcc.h **** 
   34:Drivers/CMSIS/Include/cmsis_gcc.h **** /* Fallback for __has_builtin */
@@ -598,9 +747,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
   55:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __USED
   56:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __USED                                 __attribute__((used))
   57:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/ccNZ0j2q.s 			page 11
-
-
   58:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __WEAK
   59:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __WEAK                                 __attribute__((weak))
   60:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
@@ -632,6 +778,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
   86:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT16_READ
   87:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
   88:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+ARM GAS  /tmp/cc9VWErv.s 			page 14
+
+
   89:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
   90:Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT16_READ { uint16_t v; };
   91:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
@@ -658,9 +807,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  112:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  113:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __RESTRICT
  114:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __RESTRICT                             __restrict
-ARM GAS  /tmp/ccNZ0j2q.s 			page 12
-
-
  115:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  116:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __COMPILER_BARRIER
  117:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __COMPILER_BARRIER()                   __ASM volatile("":::"memory")
@@ -692,6 +838,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  143:Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t  wlen;
  144:Drivers/CMSIS/Include/cmsis_gcc.h ****   } __zero_table_t;
  145:Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  /tmp/cc9VWErv.s 			page 15
+
+
  146:Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_start__;
  147:Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_end__;
  148:Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __zero_table_t __zero_table_start__;
@@ -718,9 +867,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  169:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __INITIAL_SP
  170:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __INITIAL_SP              __StackTop
  171:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/ccNZ0j2q.s 			page 13
-
-
  172:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  173:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __STACK_LIMIT
  174:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __STACK_LIMIT             __StackLimit
@@ -752,6 +898,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  200:Drivers/CMSIS/Include/cmsis_gcc.h ****   *((uint64_t *)stackTop) = __TZ_STACK_SEAL_VALUE;
  201:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  202:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ARM GAS  /tmp/cc9VWErv.s 			page 16
+
+
  203:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  204:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  205:Drivers/CMSIS/Include/cmsis_gcc.h **** /* ##########################  Core Instruction Access  ######################### */
@@ -778,9 +927,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  226:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details No Operation does nothing. This instruction can be used for code alignment purposes.
  227:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  228:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __NOP()                             __ASM volatile ("nop")
-ARM GAS  /tmp/ccNZ0j2q.s 			page 14
-
-
  229:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  230:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  231:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Wait For Interrupt
@@ -812,6 +958,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  257:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  258:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __ISB(void)
  259:Drivers/CMSIS/Include/cmsis_gcc.h **** {
+ARM GAS  /tmp/cc9VWErv.s 			page 17
+
+
  260:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("isb 0xF":::"memory");
  261:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  262:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -838,9 +987,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  283:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  284:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  285:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccNZ0j2q.s 			page 15
-
-
  286:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  287:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Reverse byte order (32 bit)
  288:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Reverses the byte order in unsigned integer value. For example, 0x12345678 becomes 0x785
@@ -872,6 +1018,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  314:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  315:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM ("rev16 %0, %1" : __CMSIS_GCC_OUT_REG (result) : __CMSIS_GCC_USE_REG (value) );
  316:Drivers/CMSIS/Include/cmsis_gcc.h ****   return result;
+ARM GAS  /tmp/cc9VWErv.s 			page 18
+
+
  317:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  318:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  319:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -898,9 +1047,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  340:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Rotate Right in unsigned value (32 bit)
  341:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Rotate Right (immediate) provides the value of the contents of a register rotated by a v
  342:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    op1  Value to rotate
-ARM GAS  /tmp/ccNZ0j2q.s 			page 16
-
-
  343:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    op2  Number of Bits to rotate
  344:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               Rotated value
  345:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -932,6 +1078,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  371:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               Reversed value
  372:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  373:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __RBIT(uint32_t value)
+ARM GAS  /tmp/cc9VWErv.s 			page 19
+
+
  374:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  375:Drivers/CMSIS/Include/cmsis_gcc.h ****   uint32_t result;
  376:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -958,9 +1107,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  397:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  398:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Count leading zeros
  399:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Counts the number of leading zeros of a data value.
-ARM GAS  /tmp/ccNZ0j2q.s 			page 17
-
-
  400:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to count the leading zeros
  401:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             number of leading zeros in value
  402:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -992,6 +1138,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  428:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a exclusive LDR instruction for 8 bit value.
  429:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
  430:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             value of type uint8_t at (*ptr)
+ARM GAS  /tmp/cc9VWErv.s 			page 20
+
+
  431:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  432:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint8_t __LDREXB(volatile uint8_t *addr)
  433:Drivers/CMSIS/Include/cmsis_gcc.h **** {
@@ -1018,9 +1167,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  454:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint16_t __LDREXH(volatile uint16_t *addr)
  455:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  456:Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t result;
-ARM GAS  /tmp/ccNZ0j2q.s 			page 18
-
-
  457:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  458:Drivers/CMSIS/Include/cmsis_gcc.h **** #if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)
  459:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrexh %0, %1" : "=r" (result) : "Q" (*addr) );
@@ -1052,6 +1198,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  485:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  486:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   STR Exclusive (8 bit)
  487:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a exclusive STR instruction for 8 bit values.
+ARM GAS  /tmp/cc9VWErv.s 			page 21
+
+
  488:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to store
  489:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to location
  490:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return          0  Function succeeded
@@ -1078,9 +1227,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  511:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  512:Drivers/CMSIS/Include/cmsis_gcc.h ****    uint32_t result;
  513:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccNZ0j2q.s 			page 19
-
-
  514:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("strexh %0, %2, %1" : "=&r" (result), "=Q" (*addr) : "r" ((uint32_t)value) );
  515:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
  516:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -1112,6 +1258,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  542:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("clrex" ::: "memory");
  543:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  544:Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  /tmp/cc9VWErv.s 			page 22
+
+
  545:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif /* ((defined (__ARM_ARCH_7M__      ) && (__ARM_ARCH_7M__      == 1)) || \
  546:Drivers/CMSIS/Include/cmsis_gcc.h ****            (defined (__ARM_ARCH_7EM__     ) && (__ARM_ARCH_7EM__     == 1)) || \
  547:Drivers/CMSIS/Include/cmsis_gcc.h ****            (defined (__ARM_ARCH_8M_MAIN__ ) && (__ARM_ARCH_8M_MAIN__ == 1)) || \
@@ -1138,9 +1287,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  568:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  569:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  570:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
-ARM GAS  /tmp/ccNZ0j2q.s 			page 20
-
-
  571:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Unsigned Saturate
  572:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Saturates an unsigned value.
  573:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  ARG1  Value to be saturated
@@ -1172,6 +1318,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  599:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  600:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  601:Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  /tmp/cc9VWErv.s 			page 23
+
+
  602:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  603:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   LDRT Unprivileged (8 bit)
  604:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a Unprivileged LDRT instruction for 8 bit value.
@@ -1198,9 +1347,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  625:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   LDRT Unprivileged (16 bit)
  626:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a Unprivileged LDRT instruction for 16 bit values.
  627:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
-ARM GAS  /tmp/ccNZ0j2q.s 			page 21
-
-
  628:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return        value of type uint16_t at (*ptr)
  629:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  630:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint16_t __LDRHT(volatile uint16_t *ptr)
@@ -1232,6 +1378,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  656:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("ldrt %0, %1" : "=r" (result) : "Q" (*ptr) );
  657:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
  658:Drivers/CMSIS/Include/cmsis_gcc.h **** }
+ARM GAS  /tmp/cc9VWErv.s 			page 24
+
+
  659:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  660:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  661:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -1258,9 +1407,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  682:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  683:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  684:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccNZ0j2q.s 			page 22
-
-
  685:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  686:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   STRT Unprivileged (32 bit)
  687:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a Unprivileged STRT instruction for 32 bit values.
@@ -1292,6 +1438,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  713:Drivers/CMSIS/Include/cmsis_gcc.h ****     if (val > max)
  714:Drivers/CMSIS/Include/cmsis_gcc.h ****     {
  715:Drivers/CMSIS/Include/cmsis_gcc.h ****       return max;
+ARM GAS  /tmp/cc9VWErv.s 			page 25
+
+
  716:Drivers/CMSIS/Include/cmsis_gcc.h ****     }
  717:Drivers/CMSIS/Include/cmsis_gcc.h ****     else if (val < min)
  718:Drivers/CMSIS/Include/cmsis_gcc.h ****     {
@@ -1318,9 +1467,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  739:Drivers/CMSIS/Include/cmsis_gcc.h ****       return max;
  740:Drivers/CMSIS/Include/cmsis_gcc.h ****     }
  741:Drivers/CMSIS/Include/cmsis_gcc.h ****     else if (val < 0)
-ARM GAS  /tmp/ccNZ0j2q.s 			page 23
-
-
  742:Drivers/CMSIS/Include/cmsis_gcc.h ****     {
  743:Drivers/CMSIS/Include/cmsis_gcc.h ****       return 0U;
  744:Drivers/CMSIS/Include/cmsis_gcc.h ****     }
@@ -1352,6 +1498,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  770:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  771:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  772:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Load-Acquire (16 bit)
+ARM GAS  /tmp/cc9VWErv.s 			page 26
+
+
  773:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a LDAH instruction for 16 bit values.
  774:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
  775:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return        value of type uint16_t at (*ptr)
@@ -1378,9 +1527,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  796:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("lda %0, %1" : "=r" (result) : "Q" (*ptr) : "memory" );
  797:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
  798:Drivers/CMSIS/Include/cmsis_gcc.h **** }
-ARM GAS  /tmp/ccNZ0j2q.s 			page 24
-
-
  799:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  800:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  801:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -1412,6 +1558,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  827:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a STL instruction for 32 bit values.
  828:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to store
  829:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to location
+ARM GAS  /tmp/cc9VWErv.s 			page 27
+
+
  830:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  831:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __STL(uint32_t value, volatile uint32_t *ptr)
  832:Drivers/CMSIS/Include/cmsis_gcc.h **** {
@@ -1438,9 +1587,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  853:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Load-Acquire Exclusive (16 bit)
  854:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a LDAH exclusive instruction for 16 bit values.
  855:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to data
-ARM GAS  /tmp/ccNZ0j2q.s 			page 25
-
-
  856:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return        value of type uint16_t at (*ptr)
  857:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  858:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint16_t __LDAEXH(volatile uint16_t *ptr)
@@ -1472,6 +1618,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  884:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Executes a STLB exclusive instruction for 8 bit values.
  885:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to store
  886:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ptr  Pointer to location
+ARM GAS  /tmp/cc9VWErv.s 			page 28
+
+
  887:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return          0  Function succeeded
  888:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return          1  Function failed
  889:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -1498,9 +1647,6 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  910:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  911:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("stlexh %0, %2, %1" : "=&r" (result), "=Q" (*ptr) : "r" ((uint32_t)value) : "mem
  912:Drivers/CMSIS/Include/cmsis_gcc.h ****    return(result);
-ARM GAS  /tmp/ccNZ0j2q.s 			page 26
-
-
  913:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  914:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  915:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1532,6 +1678,9 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  941:Drivers/CMSIS/Include/cmsis_gcc.h ****   @{
  942:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  943:Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  /tmp/cc9VWErv.s 			page 29
+
+
  944:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  945:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Enable IRQ Interrupts
  946:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Enables IRQ interrupts by clearing special-purpose register PRIMASK.
@@ -1549,422 +1698,441 @@ ARM GAS  /tmp/ccNZ0j2q.s 			page 1
  958:Drivers/CMSIS/Include/cmsis_gcc.h ****            Can only be executed in Privileged modes.
  959:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  960:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __disable_irq(void)
- 236              		.loc 2 960 27 view .LVU40
- 237              	.LBB6:
+ 354              		.loc 2 960 27 view .LVU70
+ 355              	.LBB8:
  961:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  962:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsid i" : : : "memory");
- 238              		.loc 2 962 3 view .LVU41
- 239              		.syntax unified
- 240              	@ 962 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
- 241 0000 72B6     		cpsid i
- 242              	@ 0 "" 2
-ARM GAS  /tmp/ccNZ0j2q.s 			page 27
+ 356              		.loc 2 962 3 view .LVU71
+ 357              		.syntax unified
+ 358              	@ 962 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 359 0000 72B6     		cpsid i
+ 360              	@ 0 "" 2
+ 361              		.thumb
+ 362              		.syntax unified
+ 363              	.L28:
+ 364              	.LBE8:
+ 365              	.LBE7:
+ 302:Core/Src/main.c ****   while (1)
+ 366              		.loc 1 302 3 view .LVU72
+ 303:Core/Src/main.c ****   {
+ 304:Core/Src/main.c ****   }
+ 367              		.loc 1 304 3 view .LVU73
+ 302:Core/Src/main.c ****   while (1)
+ 368              		.loc 1 302 9 view .LVU74
+ 369 0002 FEE7     		b	.L28
+ 370              		.cfi_endproc
+ 371              	.LFE146:
+ 373              		.section	.text.SystemClock_Config,"ax",%progbits
+ 374              		.align	1
+ 375              		.global	SystemClock_Config
+ 376              		.syntax unified
+ 377              		.thumb
+ 378              		.thumb_func
+ 380              	SystemClock_Config:
+ 381              	.LFB140:
+ 149:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+ 382              		.loc 1 149 1 view -0
+ 383              		.cfi_startproc
+ 384              		@ args = 0, pretend = 0, frame = 80
+ 385              		@ frame_needed = 0, uses_anonymous_args = 0
+ 386 0000 00B5     		push	{lr}
+ 387              	.LCFI7:
+ 388              		.cfi_def_cfa_offset 4
+ARM GAS  /tmp/cc9VWErv.s 			page 30
 
 
- 243              		.thumb
- 244              		.syntax unified
- 245              	.L18:
- 246              	.LBE6:
- 247              	.LBE5:
- 285:Core/Src/main.c ****   while (1)
- 248              		.loc 1 285 3 view .LVU42
- 286:Core/Src/main.c ****   {
- 287:Core/Src/main.c ****   }
- 249              		.loc 1 287 3 view .LVU43
- 285:Core/Src/main.c ****   while (1)
- 250              		.loc 1 285 9 view .LVU44
- 251 0002 FEE7     		b	.L18
- 252              		.cfi_endproc
- 253              	.LFE145:
- 255              		.section	.text.SystemClock_Config,"ax",%progbits
- 256              		.align	1
- 257              		.global	SystemClock_Config
- 258              		.syntax unified
- 259              		.thumb
- 260              		.thumb_func
- 262              	SystemClock_Config:
- 263              	.LFB140:
- 148:Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
- 264              		.loc 1 148 1 view -0
- 265              		.cfi_startproc
- 266              		@ args = 0, pretend = 0, frame = 80
- 267              		@ frame_needed = 0, uses_anonymous_args = 0
- 268 0000 00B5     		push	{lr}
- 269              	.LCFI6:
- 270              		.cfi_def_cfa_offset 4
- 271              		.cfi_offset 14, -4
- 272 0002 95B0     		sub	sp, sp, #84
- 273              	.LCFI7:
- 274              		.cfi_def_cfa_offset 88
- 149:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 275              		.loc 1 149 3 view .LVU46
- 149:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 276              		.loc 1 149 22 is_stmt 0 view .LVU47
- 277 0004 3022     		movs	r2, #48
- 278 0006 0021     		movs	r1, #0
- 279 0008 08A8     		add	r0, sp, #32
- 280 000a FFF7FEFF 		bl	memset
- 281              	.LVL12:
- 150:Core/Src/main.c **** 
- 282              		.loc 1 150 3 is_stmt 1 view .LVU48
- 150:Core/Src/main.c **** 
- 283              		.loc 1 150 22 is_stmt 0 view .LVU49
- 284 000e 0023     		movs	r3, #0
- 285 0010 0393     		str	r3, [sp, #12]
- 286 0012 0493     		str	r3, [sp, #16]
- 287 0014 0593     		str	r3, [sp, #20]
- 288 0016 0693     		str	r3, [sp, #24]
- 289 0018 0793     		str	r3, [sp, #28]
- 154:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
- 290              		.loc 1 154 3 is_stmt 1 view .LVU50
- 291              	.LBB7:
-ARM GAS  /tmp/ccNZ0j2q.s 			page 28
+ 389              		.cfi_offset 14, -4
+ 390 0002 95B0     		sub	sp, sp, #84
+ 391              	.LCFI8:
+ 392              		.cfi_def_cfa_offset 88
+ 150:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 393              		.loc 1 150 3 view .LVU76
+ 150:Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 394              		.loc 1 150 22 is_stmt 0 view .LVU77
+ 395 0004 3022     		movs	r2, #48
+ 396 0006 0021     		movs	r1, #0
+ 397 0008 08A8     		add	r0, sp, #32
+ 398 000a FFF7FEFF 		bl	memset
+ 399              	.LVL23:
+ 151:Core/Src/main.c **** 
+ 400              		.loc 1 151 3 is_stmt 1 view .LVU78
+ 151:Core/Src/main.c **** 
+ 401              		.loc 1 151 22 is_stmt 0 view .LVU79
+ 402 000e 0023     		movs	r3, #0
+ 403 0010 0393     		str	r3, [sp, #12]
+ 404 0012 0493     		str	r3, [sp, #16]
+ 405 0014 0593     		str	r3, [sp, #20]
+ 406 0016 0693     		str	r3, [sp, #24]
+ 407 0018 0793     		str	r3, [sp, #28]
+ 155:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+ 408              		.loc 1 155 3 is_stmt 1 view .LVU80
+ 409              	.LBB9:
+ 155:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+ 410              		.loc 1 155 3 view .LVU81
+ 411 001a 0193     		str	r3, [sp, #4]
+ 155:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+ 412              		.loc 1 155 3 view .LVU82
+ 413 001c 184A     		ldr	r2, .L35
+ 414 001e 116C     		ldr	r1, [r2, #64]
+ 415 0020 41F08051 		orr	r1, r1, #268435456
+ 416 0024 1164     		str	r1, [r2, #64]
+ 155:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+ 417              		.loc 1 155 3 view .LVU83
+ 418 0026 126C     		ldr	r2, [r2, #64]
+ 419 0028 02F08052 		and	r2, r2, #268435456
+ 420 002c 0192     		str	r2, [sp, #4]
+ 155:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+ 421              		.loc 1 155 3 view .LVU84
+ 422 002e 019A     		ldr	r2, [sp, #4]
+ 423              	.LBE9:
+ 155:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+ 424              		.loc 1 155 3 view .LVU85
+ 156:Core/Src/main.c **** 
+ 425              		.loc 1 156 3 view .LVU86
+ 426              	.LBB10:
+ 156:Core/Src/main.c **** 
+ 427              		.loc 1 156 3 view .LVU87
+ 428 0030 0293     		str	r3, [sp, #8]
+ 156:Core/Src/main.c **** 
+ 429              		.loc 1 156 3 view .LVU88
+ 430 0032 144A     		ldr	r2, .L35+4
+ 431 0034 1168     		ldr	r1, [r2]
+ 432 0036 41F48041 		orr	r1, r1, #16384
+ARM GAS  /tmp/cc9VWErv.s 			page 31
 
 
- 154:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
- 292              		.loc 1 154 3 view .LVU51
- 293 001a 0193     		str	r3, [sp, #4]
- 154:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
- 294              		.loc 1 154 3 view .LVU52
- 295 001c 184A     		ldr	r2, .L25
- 296 001e 116C     		ldr	r1, [r2, #64]
- 297 0020 41F08051 		orr	r1, r1, #268435456
- 298 0024 1164     		str	r1, [r2, #64]
- 154:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
- 299              		.loc 1 154 3 view .LVU53
- 300 0026 126C     		ldr	r2, [r2, #64]
- 301 0028 02F08052 		and	r2, r2, #268435456
- 302 002c 0192     		str	r2, [sp, #4]
- 154:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
- 303              		.loc 1 154 3 view .LVU54
- 304 002e 019A     		ldr	r2, [sp, #4]
- 305              	.LBE7:
- 154:Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
- 306              		.loc 1 154 3 view .LVU55
- 155:Core/Src/main.c **** 
- 307              		.loc 1 155 3 view .LVU56
- 308              	.LBB8:
- 155:Core/Src/main.c **** 
- 309              		.loc 1 155 3 view .LVU57
- 310 0030 0293     		str	r3, [sp, #8]
- 155:Core/Src/main.c **** 
- 311              		.loc 1 155 3 view .LVU58
- 312 0032 144A     		ldr	r2, .L25+4
- 313 0034 1168     		ldr	r1, [r2]
- 314 0036 41F48041 		orr	r1, r1, #16384
- 315 003a 1160     		str	r1, [r2]
- 155:Core/Src/main.c **** 
- 316              		.loc 1 155 3 view .LVU59
- 317 003c 1268     		ldr	r2, [r2]
- 318 003e 02F48042 		and	r2, r2, #16384
- 319 0042 0292     		str	r2, [sp, #8]
- 155:Core/Src/main.c **** 
- 320              		.loc 1 155 3 view .LVU60
- 321 0044 029A     		ldr	r2, [sp, #8]
- 322              	.LBE8:
- 155:Core/Src/main.c **** 
- 323              		.loc 1 155 3 view .LVU61
- 160:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 324              		.loc 1 160 3 view .LVU62
- 160:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
- 325              		.loc 1 160 36 is_stmt 0 view .LVU63
- 326 0046 0222     		movs	r2, #2
- 327 0048 0892     		str	r2, [sp, #32]
- 161:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 328              		.loc 1 161 3 is_stmt 1 view .LVU64
- 161:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
- 329              		.loc 1 161 30 is_stmt 0 view .LVU65
- 330 004a 0122     		movs	r2, #1
- 331 004c 0B92     		str	r2, [sp, #44]
- 162:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
- 332              		.loc 1 162 3 is_stmt 1 view .LVU66
-ARM GAS  /tmp/ccNZ0j2q.s 			page 29
+ 433 003a 1160     		str	r1, [r2]
+ 156:Core/Src/main.c **** 
+ 434              		.loc 1 156 3 view .LVU89
+ 435 003c 1268     		ldr	r2, [r2]
+ 436 003e 02F48042 		and	r2, r2, #16384
+ 437 0042 0292     		str	r2, [sp, #8]
+ 156:Core/Src/main.c **** 
+ 438              		.loc 1 156 3 view .LVU90
+ 439 0044 029A     		ldr	r2, [sp, #8]
+ 440              	.LBE10:
+ 156:Core/Src/main.c **** 
+ 441              		.loc 1 156 3 view .LVU91
+ 161:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 442              		.loc 1 161 3 view .LVU92
+ 161:Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+ 443              		.loc 1 161 36 is_stmt 0 view .LVU93
+ 444 0046 0222     		movs	r2, #2
+ 445 0048 0892     		str	r2, [sp, #32]
+ 162:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 446              		.loc 1 162 3 is_stmt 1 view .LVU94
+ 162:Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 447              		.loc 1 162 30 is_stmt 0 view .LVU95
+ 448 004a 0122     		movs	r2, #1
+ 449 004c 0B92     		str	r2, [sp, #44]
+ 163:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+ 450              		.loc 1 163 3 is_stmt 1 view .LVU96
+ 163:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+ 451              		.loc 1 163 41 is_stmt 0 view .LVU97
+ 452 004e 1022     		movs	r2, #16
+ 453 0050 0C92     		str	r2, [sp, #48]
+ 164:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 454              		.loc 1 164 3 is_stmt 1 view .LVU98
+ 164:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 455              		.loc 1 164 34 is_stmt 0 view .LVU99
+ 456 0052 0E93     		str	r3, [sp, #56]
+ 165:Core/Src/main.c ****   {
+ 457              		.loc 1 165 3 is_stmt 1 view .LVU100
+ 165:Core/Src/main.c ****   {
+ 458              		.loc 1 165 7 is_stmt 0 view .LVU101
+ 459 0054 08A8     		add	r0, sp, #32
+ 460 0056 FFF7FEFF 		bl	HAL_RCC_OscConfig
+ 461              	.LVL24:
+ 165:Core/Src/main.c ****   {
+ 462              		.loc 1 165 6 discriminator 1 view .LVU102
+ 463 005a 68B9     		cbnz	r0, .L33
+ 172:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+ 464              		.loc 1 172 3 is_stmt 1 view .LVU103
+ 172:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+ 465              		.loc 1 172 31 is_stmt 0 view .LVU104
+ 466 005c 0F23     		movs	r3, #15
+ 467 005e 0393     		str	r3, [sp, #12]
+ 174:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+ 468              		.loc 1 174 3 is_stmt 1 view .LVU105
+ 174:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+ 469              		.loc 1 174 34 is_stmt 0 view .LVU106
+ 470 0060 0021     		movs	r1, #0
+ 471 0062 0491     		str	r1, [sp, #16]
+ARM GAS  /tmp/cc9VWErv.s 			page 32
 
 
- 162:Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
- 333              		.loc 1 162 41 is_stmt 0 view .LVU67
- 334 004e 1022     		movs	r2, #16
- 335 0050 0C92     		str	r2, [sp, #48]
- 163:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 336              		.loc 1 163 3 is_stmt 1 view .LVU68
- 163:Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 337              		.loc 1 163 34 is_stmt 0 view .LVU69
- 338 0052 0E93     		str	r3, [sp, #56]
- 164:Core/Src/main.c ****   {
- 339              		.loc 1 164 3 is_stmt 1 view .LVU70
- 164:Core/Src/main.c ****   {
- 340              		.loc 1 164 7 is_stmt 0 view .LVU71
- 341 0054 08A8     		add	r0, sp, #32
- 342 0056 FFF7FEFF 		bl	HAL_RCC_OscConfig
- 343              	.LVL13:
- 164:Core/Src/main.c ****   {
- 344              		.loc 1 164 6 discriminator 1 view .LVU72
- 345 005a 68B9     		cbnz	r0, .L23
- 171:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
- 346              		.loc 1 171 3 is_stmt 1 view .LVU73
- 171:Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
- 347              		.loc 1 171 31 is_stmt 0 view .LVU74
- 348 005c 0F23     		movs	r3, #15
- 349 005e 0393     		str	r3, [sp, #12]
- 173:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
- 350              		.loc 1 173 3 is_stmt 1 view .LVU75
- 173:Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
- 351              		.loc 1 173 34 is_stmt 0 view .LVU76
- 352 0060 0021     		movs	r1, #0
- 353 0062 0491     		str	r1, [sp, #16]
- 174:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
- 354              		.loc 1 174 3 is_stmt 1 view .LVU77
- 174:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
- 355              		.loc 1 174 35 is_stmt 0 view .LVU78
- 356 0064 0591     		str	r1, [sp, #20]
- 175:Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
- 357              		.loc 1 175 3 is_stmt 1 view .LVU79
- 175:Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
- 358              		.loc 1 175 36 is_stmt 0 view .LVU80
- 359 0066 0691     		str	r1, [sp, #24]
- 176:Core/Src/main.c **** 
- 360              		.loc 1 176 3 is_stmt 1 view .LVU81
- 176:Core/Src/main.c **** 
- 361              		.loc 1 176 36 is_stmt 0 view .LVU82
- 362 0068 0791     		str	r1, [sp, #28]
- 178:Core/Src/main.c ****   {
- 363              		.loc 1 178 3 is_stmt 1 view .LVU83
- 178:Core/Src/main.c ****   {
- 364              		.loc 1 178 7 is_stmt 0 view .LVU84
- 365 006a 03A8     		add	r0, sp, #12
- 366 006c FFF7FEFF 		bl	HAL_RCC_ClockConfig
- 367              	.LVL14:
- 178:Core/Src/main.c ****   {
- 368              		.loc 1 178 6 discriminator 1 view .LVU85
- 369 0070 20B9     		cbnz	r0, .L24
- 182:Core/Src/main.c **** 
-ARM GAS  /tmp/ccNZ0j2q.s 			page 30
+ 175:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+ 472              		.loc 1 175 3 is_stmt 1 view .LVU107
+ 175:Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+ 473              		.loc 1 175 35 is_stmt 0 view .LVU108
+ 474 0064 0591     		str	r1, [sp, #20]
+ 176:Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+ 475              		.loc 1 176 3 is_stmt 1 view .LVU109
+ 176:Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+ 476              		.loc 1 176 36 is_stmt 0 view .LVU110
+ 477 0066 0691     		str	r1, [sp, #24]
+ 177:Core/Src/main.c **** 
+ 478              		.loc 1 177 3 is_stmt 1 view .LVU111
+ 177:Core/Src/main.c **** 
+ 479              		.loc 1 177 36 is_stmt 0 view .LVU112
+ 480 0068 0791     		str	r1, [sp, #28]
+ 179:Core/Src/main.c ****   {
+ 481              		.loc 1 179 3 is_stmt 1 view .LVU113
+ 179:Core/Src/main.c ****   {
+ 482              		.loc 1 179 7 is_stmt 0 view .LVU114
+ 483 006a 03A8     		add	r0, sp, #12
+ 484 006c FFF7FEFF 		bl	HAL_RCC_ClockConfig
+ 485              	.LVL25:
+ 179:Core/Src/main.c ****   {
+ 486              		.loc 1 179 6 discriminator 1 view .LVU115
+ 487 0070 20B9     		cbnz	r0, .L34
+ 183:Core/Src/main.c **** 
+ 488              		.loc 1 183 1 view .LVU116
+ 489 0072 15B0     		add	sp, sp, #84
+ 490              	.LCFI9:
+ 491              		.cfi_remember_state
+ 492              		.cfi_def_cfa_offset 4
+ 493              		@ sp needed
+ 494 0074 5DF804FB 		ldr	pc, [sp], #4
+ 495              	.L33:
+ 496              	.LCFI10:
+ 497              		.cfi_restore_state
+ 167:Core/Src/main.c ****   }
+ 498              		.loc 1 167 5 is_stmt 1 view .LVU117
+ 499 0078 FFF7FEFF 		bl	Error_Handler
+ 500              	.LVL26:
+ 501              	.L34:
+ 181:Core/Src/main.c ****   }
+ 502              		.loc 1 181 5 view .LVU118
+ 503 007c FFF7FEFF 		bl	Error_Handler
+ 504              	.LVL27:
+ 505              	.L36:
+ 506              		.align	2
+ 507              	.L35:
+ 508 0080 00380240 		.word	1073887232
+ 509 0084 00700040 		.word	1073770496
+ 510              		.cfi_endproc
+ 511              	.LFE140:
+ 513              		.section	.rodata.main.str1.4,"aMS",%progbits,1
+ 514              		.align	2
+ 515              	.LC2:
+ 516 0000 5461736B 		.ascii	"Task 1\000"
+ 516      203100
+ARM GAS  /tmp/cc9VWErv.s 			page 33
 
 
- 370              		.loc 1 182 1 view .LVU86
- 371 0072 15B0     		add	sp, sp, #84
- 372              	.LCFI8:
- 373              		.cfi_remember_state
- 374              		.cfi_def_cfa_offset 4
- 375              		@ sp needed
- 376 0074 5DF804FB 		ldr	pc, [sp], #4
- 377              	.L23:
- 378              	.LCFI9:
- 379              		.cfi_restore_state
- 166:Core/Src/main.c ****   }
- 380              		.loc 1 166 5 is_stmt 1 view .LVU87
- 381 0078 FFF7FEFF 		bl	Error_Handler
- 382              	.LVL15:
- 383              	.L24:
- 180:Core/Src/main.c ****   }
- 384              		.loc 1 180 5 view .LVU88
- 385 007c FFF7FEFF 		bl	Error_Handler
- 386              	.LVL16:
- 387              	.L26:
- 388              		.align	2
- 389              	.L25:
- 390 0080 00380240 		.word	1073887232
- 391 0084 00700040 		.word	1073770496
- 392              		.cfi_endproc
- 393              	.LFE140:
- 395              		.section	.text.main,"ax",%progbits
- 396              		.align	1
- 397              		.global	main
- 398              		.syntax unified
- 399              		.thumb
- 400              		.thumb_func
- 402              	main:
- 403              	.LFB139:
-  70:Core/Src/main.c **** 
- 404              		.loc 1 70 1 view -0
- 405              		.cfi_startproc
- 406              		@ Volatile: function does not return.
- 407              		@ args = 0, pretend = 0, frame = 56
- 408              		@ frame_needed = 0, uses_anonymous_args = 0
- 409 0000 00B5     		push	{lr}
- 410              	.LCFI10:
- 411              		.cfi_def_cfa_offset 4
- 412              		.cfi_offset 14, -4
- 413 0002 8FB0     		sub	sp, sp, #60
- 414              	.LCFI11:
- 415              		.cfi_def_cfa_offset 64
-  79:Core/Src/main.c **** 
- 416              		.loc 1 79 3 view .LVU90
- 417 0004 FFF7FEFF 		bl	HAL_Init
- 418              	.LVL17:
-  86:Core/Src/main.c **** 
- 419              		.loc 1 86 3 view .LVU91
- 420 0008 FFF7FEFF 		bl	SystemClock_Config
- 421              	.LVL18:
-  93:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
- 422              		.loc 1 93 3 view .LVU92
-ARM GAS  /tmp/ccNZ0j2q.s 			page 31
+ 517 0007 00       		.align	2
+ 518              	.LC3:
+ 519 0008 5461736B 		.ascii	"Task 2\000"
+ 519      203200
+ 520              		.section	.text.main,"ax",%progbits
+ 521              		.align	1
+ 522              		.global	main
+ 523              		.syntax unified
+ 524              		.thumb
+ 525              		.thumb_func
+ 527              	main:
+ 528              	.LFB139:
+  73:Core/Src/main.c **** 
+ 529              		.loc 1 73 1 view -0
+ 530              		.cfi_startproc
+ 531              		@ Volatile: function does not return.
+ 532              		@ args = 0, pretend = 0, frame = 32
+ 533              		@ frame_needed = 0, uses_anonymous_args = 0
+ 534 0000 00B5     		push	{lr}
+ 535              	.LCFI11:
+ 536              		.cfi_def_cfa_offset 4
+ 537              		.cfi_offset 14, -4
+ 538 0002 8BB0     		sub	sp, sp, #44
+ 539              	.LCFI12:
+ 540              		.cfi_def_cfa_offset 48
+  82:Core/Src/main.c **** 
+ 541              		.loc 1 82 3 view .LVU120
+ 542 0004 FFF7FEFF 		bl	HAL_Init
+ 543              	.LVL28:
+  89:Core/Src/main.c **** 
+ 544              		.loc 1 89 3 view .LVU121
+ 545 0008 FFF7FEFF 		bl	SystemClock_Config
+ 546              	.LVL29:
+  96:Core/Src/main.c ****   /* USER CODE BEGIN 2 */
+ 547              		.loc 1 96 3 view .LVU122
+ 548 000c FFF7FEFF 		bl	MX_GPIO_Init
+ 549              	.LVL30:
+  98:Core/Src/main.c ****   xTaskCreate(Task2Handler, "Task 2", configMINIMAL_STACK_SIZE, NULL, 3, &task2Handle);
+ 550              		.loc 1 98 3 view .LVU123
+ 551 0010 134B     		ldr	r3, .L40
+ 552 0012 0193     		str	r3, [sp, #4]
+ 553 0014 0423     		movs	r3, #4
+ 554 0016 0093     		str	r3, [sp]
+ 555 0018 0023     		movs	r3, #0
+ 556 001a 8022     		movs	r2, #128
+ 557 001c 1149     		ldr	r1, .L40+4
+ 558 001e 1248     		ldr	r0, .L40+8
+ 559 0020 FFF7FEFF 		bl	xTaskCreate
+ 560              	.LVL31:
+  99:Core/Src/main.c **** 
+ 561              		.loc 1 99 3 view .LVU124
+ 562 0024 114B     		ldr	r3, .L40+12
+ 563 0026 0193     		str	r3, [sp, #4]
+ 564 0028 0323     		movs	r3, #3
+ 565 002a 0093     		str	r3, [sp]
+ 566 002c 0023     		movs	r3, #0
+ 567 002e 8022     		movs	r2, #128
+ARM GAS  /tmp/cc9VWErv.s 			page 34
 
 
- 423 000c FFF7FEFF 		bl	MX_GPIO_Init
- 424              	.LVL19:
- 116:Core/Src/main.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
- 425              		.loc 1 116 3 view .LVU93
- 426 0010 124C     		ldr	r4, .L30
- 427 0012 0DF11C0C 		add	ip, sp, #28
- 428 0016 A646     		mov	lr, r4
- 429 0018 BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
- 430 001c ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
- 431 0020 9EE80700 		ldm	lr, {r0, r1, r2}
- 432 0024 8CE80700 		stm	ip, {r0, r1, r2}
- 117:Core/Src/main.c **** 
- 433              		.loc 1 117 3 view .LVU94
- 117:Core/Src/main.c **** 
- 434              		.loc 1 117 23 is_stmt 0 view .LVU95
- 435 0028 0021     		movs	r1, #0
- 436 002a 07A8     		add	r0, sp, #28
- 437 002c FFF7FEFF 		bl	osThreadCreate
- 438              	.LVL20:
- 117:Core/Src/main.c **** 
- 439              		.loc 1 117 21 discriminator 1 view .LVU96
- 440 0030 0B4B     		ldr	r3, .L30+4
- 441 0032 1860     		str	r0, [r3]
- 120:Core/Src/main.c ****   ledTaskHandle = osThreadCreate(osThread(ledTask), NULL);
- 442              		.loc 1 120 3 is_stmt 1 view .LVU97
- 443 0034 EE46     		mov	lr, sp
- 444 0036 04F11C0C 		add	ip, r4, #28
- 445 003a BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
- 446 003e AEE80F00 		stmia	lr!, {r0, r1, r2, r3}
- 447 0042 9CE80700 		ldm	ip, {r0, r1, r2}
- 448 0046 8EE80700 		stm	lr, {r0, r1, r2}
- 121:Core/Src/main.c **** 
- 449              		.loc 1 121 3 view .LVU98
- 121:Core/Src/main.c **** 
- 450              		.loc 1 121 19 is_stmt 0 view .LVU99
- 451 004a 0021     		movs	r1, #0
- 452 004c 6846     		mov	r0, sp
- 453 004e FFF7FEFF 		bl	osThreadCreate
- 454              	.LVL21:
- 121:Core/Src/main.c **** 
- 455              		.loc 1 121 17 discriminator 1 view .LVU100
- 456 0052 044B     		ldr	r3, .L30+8
- 457 0054 1860     		str	r0, [r3]
- 128:Core/Src/main.c **** 
- 458              		.loc 1 128 3 is_stmt 1 view .LVU101
- 459 0056 FFF7FEFF 		bl	osKernelStart
- 460              	.LVL22:
- 461              	.L28:
- 134:Core/Src/main.c ****   {
- 462              		.loc 1 134 3 view .LVU102
- 139:Core/Src/main.c ****   /* USER CODE END 3 */
- 463              		.loc 1 139 3 view .LVU103
- 134:Core/Src/main.c ****   {
- 464              		.loc 1 134 9 view .LVU104
- 465 005a FEE7     		b	.L28
- 466              	.L31:
- 467              		.align	2
-ARM GAS  /tmp/ccNZ0j2q.s 			page 32
+ 568 0030 0F49     		ldr	r1, .L40+16
+ 569 0032 1048     		ldr	r0, .L40+20
+ 570 0034 FFF7FEFF 		bl	xTaskCreate
+ 571              	.LVL32:
+ 121:Core/Src/main.c ****   defaultTaskHandle = osThreadCreate(osThread(defaultTask), NULL);
+ 572              		.loc 1 121 3 view .LVU125
+ 573 0038 0DF10C0C 		add	ip, sp, #12
+ 574 003c 0E4C     		ldr	r4, .L40+24
+ 575 003e 0FCC     		ldmia	r4!, {r0, r1, r2, r3}
+ 576 0040 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 577 0044 94E80700 		ldm	r4, {r0, r1, r2}
+ 578 0048 8CE80700 		stm	ip, {r0, r1, r2}
+ 122:Core/Src/main.c **** 
+ 579              		.loc 1 122 3 view .LVU126
+ 122:Core/Src/main.c **** 
+ 580              		.loc 1 122 23 is_stmt 0 view .LVU127
+ 581 004c 0021     		movs	r1, #0
+ 582 004e 03A8     		add	r0, sp, #12
+ 583 0050 FFF7FEFF 		bl	osThreadCreate
+ 584              	.LVL33:
+ 122:Core/Src/main.c **** 
+ 585              		.loc 1 122 21 discriminator 1 view .LVU128
+ 586 0054 094B     		ldr	r3, .L40+28
+ 587 0056 1860     		str	r0, [r3]
+ 129:Core/Src/main.c **** 
+ 588              		.loc 1 129 3 is_stmt 1 view .LVU129
+ 589 0058 FFF7FEFF 		bl	vTaskStartScheduler
+ 590              	.LVL34:
+ 591              	.L38:
+ 135:Core/Src/main.c ****   {
+ 592              		.loc 1 135 3 view .LVU130
+ 140:Core/Src/main.c ****   /* USER CODE END 3 */
+ 593              		.loc 1 140 3 view .LVU131
+ 135:Core/Src/main.c ****   {
+ 594              		.loc 1 135 9 view .LVU132
+ 595 005c FEE7     		b	.L38
+ 596              	.L41:
+ 597 005e 00BF     		.align	2
+ 598              	.L40:
+ 599 0060 00000000 		.word	task1Handle
+ 600 0064 00000000 		.word	.LC2
+ 601 0068 00000000 		.word	Task1Handler
+ 602 006c 00000000 		.word	task2Handle
+ 603 0070 08000000 		.word	.LC3
+ 604 0074 00000000 		.word	Task2Handler
+ 605 0078 00000000 		.word	.LANCHOR0
+ 606 007c 00000000 		.word	defaultTaskHandle
+ 607              		.cfi_endproc
+ 608              	.LFE139:
+ 610              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 611              		.align	2
+ 612              	.LC0:
+ 613 0000 64656661 		.ascii	"defaultTask\000"
+ 613      756C7454 
+ 613      61736B00 
+ 614              		.global	task2Handle
+ 615              		.section	.bss.task2Handle,"aw",%nobits
+ARM GAS  /tmp/cc9VWErv.s 			page 35
 
 
- 468              	.L30:
- 469 005c 00000000 		.word	.LANCHOR0
- 470 0060 00000000 		.word	defaultTaskHandle
- 471 0064 00000000 		.word	ledTaskHandle
- 472              		.cfi_endproc
- 473              	.LFE139:
- 475              		.section	.rodata.str1.4,"aMS",%progbits,1
- 476              		.align	2
- 477              	.LC2:
- 478 0000 6C656454 		.ascii	"ledTask\000"
- 478      61736B00 
- 479              		.align	2
- 480              	.LC0:
- 481 0008 64656661 		.ascii	"defaultTask\000"
- 481      756C7454 
- 481      61736B00 
- 482              		.global	ledTaskHandle
- 483              		.section	.bss.ledTaskHandle,"aw",%nobits
- 484              		.align	2
- 487              	ledTaskHandle:
- 488 0000 00000000 		.space	4
- 489              		.global	defaultTaskHandle
- 490              		.section	.bss.defaultTaskHandle,"aw",%nobits
- 491              		.align	2
- 494              	defaultTaskHandle:
- 495 0000 00000000 		.space	4
- 496              		.section	.rodata
- 497              		.align	2
- 498              		.set	.LANCHOR0,. + 0
- 499              	.LC4:
- 500 0000 08000000 		.word	.LC0
- 501 0004 00000000 		.word	StartDefaultTask
- 502 0008 0000     		.short	0
- 503 000a 0000     		.space	2
- 504 000c 00000000 		.word	0
- 505 0010 80000000 		.word	128
- 506 0014 00000000 		.word	0
- 507 0018 00000000 		.word	0
- 508              	.LC5:
- 509 001c 00000000 		.word	.LC2
- 510 0020 00000000 		.word	LedFlashTask
- 511 0024 0000     		.short	0
- 512 0026 0000     		.space	2
- 513 0028 00000000 		.word	0
- 514 002c 80000000 		.word	128
- 515 0030 00000000 		.word	0
- 516 0034 00000000 		.word	0
- 517              		.text
- 518              	.Letext0:
- 519              		.file 3 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
- 520              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
- 521              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
- 522              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h"
- 523              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h"
- 524              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
- 525              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
- 526              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h"
-ARM GAS  /tmp/ccNZ0j2q.s 			page 33
-
-
- 527              		.file 11 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
- 528              		.file 12 "Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h"
- 529              		.file 13 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
- 530              		.file 14 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
- 531              		.file 15 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
- 532              		.file 16 "<built-in>"
-ARM GAS  /tmp/ccNZ0j2q.s 			page 34
+ 616              		.align	2
+ 619              	task2Handle:
+ 620 0000 00000000 		.space	4
+ 621              		.global	task1Handle
+ 622              		.section	.bss.task1Handle,"aw",%nobits
+ 623              		.align	2
+ 626              	task1Handle:
+ 627 0000 00000000 		.space	4
+ 628              		.global	defaultTaskHandle
+ 629              		.section	.bss.defaultTaskHandle,"aw",%nobits
+ 630              		.align	2
+ 633              	defaultTaskHandle:
+ 634 0000 00000000 		.space	4
+ 635              		.section	.rodata
+ 636              		.align	2
+ 637              		.set	.LANCHOR0,. + 0
+ 638              	.LC4:
+ 639 0000 00000000 		.word	.LC0
+ 640 0004 00000000 		.word	StartDefaultTask
+ 641 0008 0000     		.short	0
+ 642 000a 0000     		.space	2
+ 643 000c 00000000 		.word	0
+ 644 0010 80000000 		.word	128
+ 645 0014 00000000 		.word	0
+ 646 0018 00000000 		.word	0
+ 647              		.text
+ 648              	.Letext0:
+ 649              		.file 3 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
+ 650              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 651              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 652              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h"
+ 653              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h"
+ 654              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 655              		.file 9 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 656              		.file 10 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h"
+ 657              		.file 11 "Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h"
+ 658              		.file 12 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 659              		.file 13 "Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h"
+ 660              		.file 14 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 661              		.file 15 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
+ 662              		.file 16 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
+ 663              		.file 17 "<built-in>"
+ARM GAS  /tmp/cc9VWErv.s 			page 36
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-     /tmp/ccNZ0j2q.s:21     .text.MX_GPIO_Init:00000000 $t
-     /tmp/ccNZ0j2q.s:26     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
-     /tmp/ccNZ0j2q.s:101    .text.MX_GPIO_Init:00000050 $d
-     /tmp/ccNZ0j2q.s:107    .text.StartDefaultTask:00000000 $t
-     /tmp/ccNZ0j2q.s:113    .text.StartDefaultTask:00000000 StartDefaultTask
-     /tmp/ccNZ0j2q.s:140    .text.LedFlashTask:00000000 $t
-     /tmp/ccNZ0j2q.s:146    .text.LedFlashTask:00000000 LedFlashTask
-     /tmp/ccNZ0j2q.s:173    .text.HAL_TIM_PeriodElapsedCallback:00000000 $t
-     /tmp/ccNZ0j2q.s:179    .text.HAL_TIM_PeriodElapsedCallback:00000000 HAL_TIM_PeriodElapsedCallback
-     /tmp/ccNZ0j2q.s:213    .text.HAL_TIM_PeriodElapsedCallback:00000014 $d
-     /tmp/ccNZ0j2q.s:218    .text.Error_Handler:00000000 $t
-     /tmp/ccNZ0j2q.s:224    .text.Error_Handler:00000000 Error_Handler
-     /tmp/ccNZ0j2q.s:256    .text.SystemClock_Config:00000000 $t
-     /tmp/ccNZ0j2q.s:262    .text.SystemClock_Config:00000000 SystemClock_Config
-     /tmp/ccNZ0j2q.s:390    .text.SystemClock_Config:00000080 $d
-     /tmp/ccNZ0j2q.s:396    .text.main:00000000 $t
-     /tmp/ccNZ0j2q.s:402    .text.main:00000000 main
-     /tmp/ccNZ0j2q.s:469    .text.main:0000005c $d
-     /tmp/ccNZ0j2q.s:494    .bss.defaultTaskHandle:00000000 defaultTaskHandle
-     /tmp/ccNZ0j2q.s:487    .bss.ledTaskHandle:00000000 ledTaskHandle
-     /tmp/ccNZ0j2q.s:476    .rodata.str1.4:00000000 $d
-     /tmp/ccNZ0j2q.s:484    .bss.ledTaskHandle:00000000 $d
-     /tmp/ccNZ0j2q.s:491    .bss.defaultTaskHandle:00000000 $d
-     /tmp/ccNZ0j2q.s:497    .rodata:00000000 $d
+     /tmp/cc9VWErv.s:21     .text.MX_GPIO_Init:00000000 $t
+     /tmp/cc9VWErv.s:26     .text.MX_GPIO_Init:00000000 MX_GPIO_Init
+     /tmp/cc9VWErv.s:132    .text.MX_GPIO_Init:00000070 $d
+     /tmp/cc9VWErv.s:139    .text.Task1Handler:00000000 $t
+     /tmp/cc9VWErv.s:145    .text.Task1Handler:00000000 Task1Handler
+     /tmp/cc9VWErv.s:209    .text.Task1Handler:0000003c $d
+     /tmp/cc9VWErv.s:216    .text.Task2Handler:00000000 $t
+     /tmp/cc9VWErv.s:222    .text.Task2Handler:00000000 Task2Handler
+     /tmp/cc9VWErv.s:253    .text.Task2Handler:00000018 $d
+     /tmp/cc9VWErv.s:258    .text.StartDefaultTask:00000000 $t
+     /tmp/cc9VWErv.s:264    .text.StartDefaultTask:00000000 StartDefaultTask
+     /tmp/cc9VWErv.s:291    .text.HAL_TIM_PeriodElapsedCallback:00000000 $t
+     /tmp/cc9VWErv.s:297    .text.HAL_TIM_PeriodElapsedCallback:00000000 HAL_TIM_PeriodElapsedCallback
+     /tmp/cc9VWErv.s:331    .text.HAL_TIM_PeriodElapsedCallback:00000014 $d
+     /tmp/cc9VWErv.s:336    .text.Error_Handler:00000000 $t
+     /tmp/cc9VWErv.s:342    .text.Error_Handler:00000000 Error_Handler
+     /tmp/cc9VWErv.s:374    .text.SystemClock_Config:00000000 $t
+     /tmp/cc9VWErv.s:380    .text.SystemClock_Config:00000000 SystemClock_Config
+     /tmp/cc9VWErv.s:508    .text.SystemClock_Config:00000080 $d
+     /tmp/cc9VWErv.s:514    .rodata.main.str1.4:00000000 $d
+     /tmp/cc9VWErv.s:521    .text.main:00000000 $t
+     /tmp/cc9VWErv.s:527    .text.main:00000000 main
+     /tmp/cc9VWErv.s:599    .text.main:00000060 $d
+     /tmp/cc9VWErv.s:626    .bss.task1Handle:00000000 task1Handle
+     /tmp/cc9VWErv.s:619    .bss.task2Handle:00000000 task2Handle
+     /tmp/cc9VWErv.s:633    .bss.defaultTaskHandle:00000000 defaultTaskHandle
+     /tmp/cc9VWErv.s:611    .rodata.str1.4:00000000 $d
+     /tmp/cc9VWErv.s:616    .bss.task2Handle:00000000 $d
+     /tmp/cc9VWErv.s:623    .bss.task1Handle:00000000 $d
+     /tmp/cc9VWErv.s:630    .bss.defaultTaskHandle:00000000 $d
+     /tmp/cc9VWErv.s:636    .rodata:00000000 $d
 
 UNDEFINED SYMBOLS
 HAL_GPIO_WritePin
 HAL_GPIO_Init
+HAL_GPIO_TogglePin
+vTaskDelay
+HAL_GPIO_ReadPin
+vTaskDelete
 osDelay
 HAL_IncTick
 memset
 HAL_RCC_OscConfig
 HAL_RCC_ClockConfig
 HAL_Init
+xTaskCreate
 osThreadCreate
-osKernelStart
+vTaskStartScheduler
